@@ -3,126 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lista lacrados 16/12</title>
-<meta name="claude:search" content="Lista de preços de celulares e eletrônicos lacrados para ver no celular, com busca por modelo e filtros por marca. Cartões coloridos com modelo, preço e cores disponíveis. Parece um catálogo de loja ou tabela de preços de revenda.">
+<title>Lacrados · Lista de preços</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ff,#120d24);--card:light-dark(#fff,#1e1636);--ink:light-dark(#15102a,#f3efff);--mut:light-dark(#5d5677,#b3abcf);--pri:#6d28d9;--acc:#ff2e93}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ff,#120d24);--card:light-dark(#fff,#1e1636);--ink:light-dark(#15102a,#f3efff);--mut:light-dark(#5d5677,#b3abcf);--line:light-dark(#e7e2f7,#2e2550);--pri:#6d28d9;--acc:#ff2e93;--wa:#1fa855}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
 header{background:linear-gradient(135deg,#6d28d9,#ff2e93);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 16px #0003}
 h1{margin:0;font-size:26px;line-height:1.05;font-weight:800}
-header p{margin:4px 0 12px;font-size:13px;opacity:.9}
+header p{margin:4px 0 12px;font-size:13px;opacity:.92}
+header p b{background:#fff3;padding:1px 8px;border-radius:99px}
 #q{width:100%;font:16px Manrope,sans-serif;padding:12px 14px;border:0;border-radius:12px;background:#fff;color:#15102a;outline:3px solid transparent}
 #q:focus{outline-color:#ffe14a}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
 .chips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:2px solid #fff8;background:#fff2;color:#fff;font:700 14px Manrope,sans-serif;cursor:pointer}
 .chips button.on{background:#fff;color:#6d28d9;border-color:#fff}
-</style>
-<header>
-<h1>Lacrados · ALL CELL</h1>
-<p>Lista de 16/12/2026 · sem CPO e sem vitrine (swap)</p>
-<input id="q" type="search" placeholder="Pesquisar modelo (ex: 17 pro max, poco x8)" autocomplete="off">
-<div class="chips" id="chips"></div>
-</header>
-<style>
 main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
 .cnt{font-size:13px;color:var(--mut);margin:0 4px 10px}
-h2{font-size:15px;margin:22px 4px 8px;display:flex;align-items:center;gap:8px}
+h2{font-size:15px;margin:22px 4px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h2 small{font-weight:500;color:var(--mut);font-size:12px}
-.card{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:6px solid var(--c);box-shadow:0 2px 8px #0000000f}
+.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:0;border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:6px solid var(--c);box-shadow:0 2px 8px #0000000f;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-1px);box-shadow:0 6px 18px #0000001f}
+.card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .nm{font-weight:800;font-size:16px}
+.from{font-size:12px;color:var(--mut);white-space:nowrap}
+.from b{color:var(--ink);font-size:14px}
 .nt{font-size:12px;color:var(--mut)}
-.pr{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px}
-.p{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.bat{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.rows{margin-top:8px;display:grid;gap:7px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
 .v{background:var(--c);color:#fff;font-weight:800;padding:3px 10px;border-radius:8px;font-size:15px;white-space:nowrap}
+.dt{font-size:11px;color:var(--mut);white-space:nowrap}
+.fn{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);padding:1px 7px;border-radius:99px;white-space:nowrap}
 .cor{font-size:12px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);font-weight:700}
+.cta{margin-top:10px;font-size:12px;font-weight:800;color:var(--c)}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
+/* checkout */
+dialog{border:0;padding:0;border-radius:18px;width:min(440px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#120d24b3}
+.ck-h{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#ff2e93));color:#fff;padding:16px 18px;position:relative}
+.ck-h small{opacity:.9;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ck-h h3{margin:2px 0 0;font-size:20px;line-height:1.15;padding-right:30px}
+.ck-h .nt{color:#fffd}
+.x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:99px;border:0;background:#fff3;color:#fff;font:800 18px Manrope,sans-serif;cursor:pointer}
+.ck-b{padding:16px 18px 18px}
+.lbl{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.opt input{accent-color:var(--c);width:18px;height:18px;margin:0}
+.opt .on{flex:1;font-weight:800}
+.opt .meta{font-size:11px;color:var(--mut);font-weight:500;display:block}
+.opt .pv{font-weight:800;white-space:nowrap}
+.sum{margin:14px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,transparent);font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .tot{font-size:18px;font-weight:800;margin-top:4px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:12px;background:var(--wa);color:#fff;font:800 16px Manrope,sans-serif;text-decoration:none}
+.wa:hover{filter:brightness(1.07)}
+.msg{font-size:12px;color:var(--mut);margin-top:10px;white-space:pre-line;border-left:3px solid var(--line);padding-left:10px}
 </style>
+</head>
+<body>
+<header>
+<h1>Lacrados · Lista de preços</h1>
+<p>Última atualização: <b id="upd"></b> · só o menor preço de cada modelo/cor</p>
+<input id="q" type="search" placeholder="Pesquisar modelo (ex: 17 pro max, redmi note 17)" autocomplete="off">
+<div class="chips" id="chips"></div>
+</header>
 <main>
 <div class="cnt" id="cnt"></div>
 <div id="list"></div>
 </main>
+
+<dialog id="ck">
+<div class="ck-h"><small id="ck-mk"></small><h3 id="ck-nm"></h3><div class="nt" id="ck-nt"></div><button class="x" id="ck-x" aria-label="Fechar">×</button></div>
+<div class="ck-b">
+<div class="lbl">Escolha a cor</div>
+<div class="opts" id="ck-op"></div>
+<div class="sum" id="ck-sum"></div>
+<a class="wa" id="ck-wa" target="_blank" rel="noopener">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+Finalizar no WhatsApp</a>
+<div class="msg" id="ck-msg"></div>
+</div>
+</dialog>
+
 <script>
 {
-const G=[
-{k:'Apple',c:'#2563eb',sub:'1 ano garantia Apple',it:[
-['MacBook Neo 8/256 GB','13 polegadas',[[5300,'Branco Azul Verde Rosa']]],
-['iPhone Duo 256 GB','',[[14800,'Nighty Sky']]],
-['iPhone 18 Pro Max 512 GB','eSIM americano',[[10500,'Burgundy'],[10400,'Azul Preto Branco']]],
-['iPhone 18 Pro Max 256 GB','eSIM americano',[[8850,'Burgundy'],[8500,'Preto'],[8700,'Branco Azul']]],
-['iPhone 18 Pro 256 GB','eSIM americano · poucas peças',[[8300,'Burgundy'],[8150,'Preto'],[8200,'Azul']]],
-['iPhone 17 Pro Max 256 GB','',[[7600,'Laranja'],[7800,'Azul']]],
-['iPhone 17 256 GB','indiano',[[5600,'Branco Roxo'],[5500,'Preto Verde']]],
-['iPhone 16 128 GB','indiano',[[4550,'Preto Verde']]],
-['iPhone 15 128 GB','HN',[[3850,'Preto Azul']]],
-['iPad 11 A16 128 GB','',[[3100,'Azul']]],
-['Apple Watch S12 42mm','',[[2800,'Black Gray Bronze']]],
-['AirPods Pro 3','',[[1500,'']]]]},
-{k:'Xiaomi',c:'#f97316',sub:'globais · loja não dá garantia',it:[
-['Redmi Pad 2 8/256 Wi-Fi','',[[1480,'Preto Verde'],[1500,'Roxo']]],
-['Redmi A5 3/64 4G','',[[770,'Preto Azul Verde']]],
-['Poco A7 Pro 3/64 GB','',[[750,'Preto Azul']]],
-['A7 Pro 4/128 4G','',[[850,'Preto']]],
-['Redmi 15C 8/256 4G','',[[1120,'Preto Verde']]],
-['Redmi 17 4/128 4G','',[[1120,'Azul Roxo']]],
-['Redmi 17 6/256 4G','',[[1350,'Preto Azul Roxo']]],
-['Note 15 8/256 4G','',[[1520,'Preto Azul Roxo']]],
-['Note 15 Pro 8/256 5G','',[[2020,'Preto']]],
-['Note 17 4/128 4G','',[[1200,'Preto Azul Roxo']]],
-['Note 17 6/128 4G','',[[1250,'Preto Azul Roxo']]],
-['Note 17 8/256 4G','',[[1500,'Roxo (1 un.)'],[1570,'Preto']]],
-['Note 17 Pro 8/256 5G','',[[2150,'Preto Azul Laranja']]],
-['Poco C71 4/64 GB','',[[750,'Preto Azul Gold']]],
-['Poco C71 4/128 4G','',[[850,'Preto Azul']]],
-['Poco C85 8/256 4G','',[[1150,'Preto']]],
-['Poco M8 Pro 12/512 5G','',[[2250,'Preto Titânio Verde']]],
-['Poco X7 Pro 12/512 5G','',[[2450,'Preto'],[2400,'Verde']]],
-['Poco X8 8/256 5G','',[[2030,'Preto Branco']]],
-['Poco X8 12/256 5G','',[[2150,'Preto Branco Laranja']]],
-['Poco X8 Pro 8/256 5G','',[[2600,'Branco Preto']]],
-['Poco X8 Pro 12/512 5G','',[[2820,'Branco Preto']]],
-['Poco X8 Pro Max 12/256 5G','NFC',[[3150,'Preto Branco']]],
-['Poco X8 Pro Max 12/512','',[[3530,'Branco Preto']]],
-['Poco F9 Pro 12/512 5G','',[[4700,'Preto Branco']]]]},
-{k:'Realme',c:'#eab308',sub:'1 ano garantia fabricante',it:[
-['Realme Note 60X 4/128 4G','',[[870,'Preto Verde']]],
-['Realme Note 70 4/128 4G','',[[950,'Preto Dourado']]],
-['Realme Note 70 8/256 4G','',[[1270,'Preto Dourado']]],
-['Realme C85 8/256 4G','',[[1520,'Preto Azul']]],
-['Realme C85 Pro 8/256 4G','',[[1520,'Roxo Verde']]]]},
-{k:'Infinix',c:'#16a34a',sub:'1 ano garantia fabricante',it:[
-['Infinix Smart 20 4/128 4G','',[[950,'Preto Titânio']]]]},
-{k:'Hotwav',c:'#e11d48',sub:'garantia fabricante',it:[
-['Hotwav A18 Pro Max 6/128','',[[850,'Roxo Preto Laranja Azul']]]]}
+/* ===== CONFIGURAÇÃO ===== */
+const WHATS='5511992916411';
+
+/* Categorias: cor do cartão e observação */
+const MARCAS={
+'Lacrados':{c:'#2563eb',sub:'Apple lacrados · 1 ano garantia Apple'},
+'Seminovos':{c:'#0d9488',sub:'com saúde da bateria'},
+'Xiaomi / Redmi':{c:'#f97316',sub:'lacrados globais · loja não dá garantia'}
+};
+
+/* Listas dos fornecedores.
+   Para atualizar: adicione um novo bloco {f:'Fornecedor', d:'AAAA-MM-DD', it:[...]}.
+   Cada item: [Categoria, Modelo, Observação, [[preço,'Cor, Cor'], ...], Bateria]
+   Categoria: 'Lacrados', 'Seminovos' ou 'Xiaomi / Redmi'.
+   Bateria (só seminovos): ex. '89%'.
+   Exemplo de seminovo: ['Seminovos','iPhone 15 Pro 128 GB','',[[4200,'Preto']],'89%'],
+   O site junta tudo e mostra só o MENOR preço de cada modelo + cor. */
+const LISTAS=[
+{f:'ALL CELL',d:'2026-12-16',it:[
+['Lacrados','MacBook Neo 8/256 GB','13 polegadas',[[5300,'Branco, Azul, Verde, Rosa']]],
+['Lacrados','iPhone Duo 256 GB','',[[14800,'Céu Noturno']]],
+['Lacrados','iPhone 18 Pro Max 512 GB','eSIM americano',[[10500,'Bordô'],[10400,'Azul, Preto, Branco']]],
+['Lacrados','iPhone 18 Pro Max 256 GB','eSIM americano',[[8850,'Bordô'],[8500,'Preto'],[8700,'Branco, Azul']]],
+['Lacrados','iPhone 18 Pro 256 GB','eSIM americano · poucas peças',[[8300,'Bordô'],[8150,'Preto'],[8200,'Azul']]],
+['Lacrados','iPhone 17 Pro Max 256 GB','',[[7600,'Laranja'],[7800,'Azul']]],
+['Lacrados','iPhone 17 256 GB','indiano',[[5600,'Branco, Roxo'],[5500,'Preto, Verde']]],
+['Lacrados','iPhone 16 128 GB','indiano',[[4550,'Preto, Verde']]],
+['Lacrados','iPhone 15 128 GB','HN',[[3850,'Preto, Azul']]],
+['Lacrados','iPad 11 A16 128 GB','',[[3100,'Azul']]],
+['Lacrados','Apple Watch S12 42mm','',[[2800,'Preto, Cinza, Bronze']]],
+['Lacrados','AirPods Pro 3','',[[1500,'Branco']]],
+['Xiaomi / Redmi','Redmi Pad 2 8/256 Wi-Fi','',[[1480,'Preto, Verde'],[1500,'Roxo']]],
+['Xiaomi / Redmi','Redmi A5 3/64 4G','',[[770,'Preto, Azul, Verde']]],
+['Xiaomi / Redmi','Poco A7 Pro 3/64 GB','',[[750,'Preto, Azul']]],
+['Xiaomi / Redmi','A7 Pro 4/128 4G','',[[850,'Preto']]],
+['Xiaomi / Redmi','Redmi 15C 8/256 4G','',[[1120,'Preto, Verde']]],
+['Xiaomi / Redmi','Redmi 17 4/128 4G','',[[1120,'Azul, Roxo']]],
+['Xiaomi / Redmi','Redmi 17 6/256 4G','',[[1350,'Preto, Azul, Roxo']]],
+['Xiaomi / Redmi','Note 15 8/256 4G','',[[1520,'Preto, Azul, Roxo']]],
+['Xiaomi / Redmi','Note 15 Pro 8/256 5G','',[[2020,'Preto']]],
+['Xiaomi / Redmi','Note 17 4/128 4G','',[[1200,'Preto, Azul, Roxo']]],
+['Xiaomi / Redmi','Note 17 6/128 4G','',[[1250,'Preto, Azul, Roxo']]],
+['Xiaomi / Redmi','Note 17 8/256 4G','',[[1500,'Roxo (1 un.)'],[1570,'Preto']]],
+['Xiaomi / Redmi','Note 17 Pro 8/256 5G','',[[2150,'Preto, Azul, Laranja']]],
+['Xiaomi / Redmi','Poco C71 4/64 GB','',[[750,'Preto, Azul, Dourado']]],
+['Xiaomi / Redmi','Poco C71 4/128 4G','',[[850,'Preto, Azul']]],
+['Xiaomi / Redmi','Poco C85 8/256 4G','',[[1150,'Preto']]],
+['Xiaomi / Redmi','Poco M8 Pro 12/512 5G','',[[2250,'Preto, Titânio, Verde']]],
+['Xiaomi / Redmi','Poco X7 Pro 12/512 5G','',[[2450,'Preto'],[2400,'Verde']]],
+['Xiaomi / Redmi','Poco X8 8/256 5G','',[[2030,'Preto, Branco']]],
+['Xiaomi / Redmi','Poco X8 12/256 5G','',[[2150,'Preto, Branco, Laranja']]],
+['Xiaomi / Redmi','Poco X8 Pro 8/256 5G','',[[2600,'Branco, Preto']]],
+['Xiaomi / Redmi','Poco X8 Pro 12/512 5G','',[[2820,'Branco, Preto']]],
+['Xiaomi / Redmi','Poco X8 Pro Max 12/256 5G','NFC',[[3150,'Preto, Branco']]],
+['Xiaomi / Redmi','Poco X8 Pro Max 12/512','',[[3530,'Branco, Preto']]],
+['Xiaomi / Redmi','Poco F9 Pro 12/512 5G','',[[4700,'Preto, Branco']]],
+]}
 ];
+/* ===== FIM DA CONFIGURAÇÃO ===== */
+
 const $=i=>document.getElementById(i),brl=n=>'R$ '+n.toLocaleString('pt-BR');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const dBR=d=>{const[a,m,x]=d.split('-');return `${x}/${m}/${a}`},dCurto=d=>dBR(d).slice(0,5);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* junta as listas: 1 cartão por modelo, menor preço por cor */
+const mods=new Map();
+for(const L of LISTAS)for(const[mk,m,nt,ps,bat='']of L.it){
+const key=norm(mk+'|'+m+'|'+bat);
+if(!mods.has(key))mods.set(key,{mk,m,nt,bat,cores:new Map()});
+const o=mods.get(key);if(nt&&!o.nt)o.nt=nt;
+for(const[v,cs]of ps)for(const raw of cs.split(',').map(s=>s.trim()).filter(Boolean)){
+const ck=norm(raw.replace(/\s*\(.*\)/,'')),cur=o.cores.get(ck);
+if(!cur||v<cur.v||(v===cur.v&&L.d>cur.d))o.cores.set(ck,{cor:raw,v,d:L.d,f:L.f});
+}}
+const ALL=[...mods.values()].map(o=>{
+const cs=[...o.cores.values()].sort((a,b)=>a.v-b.v);
+const g=new Map();for(const c of cs){const k=c.v+'|'+c.d+'|'+c.f;if(!g.has(k))g.set(k,{v:c.v,d:c.d,f:c.f,cs:[]});g.get(k).cs.push(c.cor)}
+return{...o,cs,rows:[...g.values()],min:cs[0].v}});
+$('upd').textContent=dBR(LISTAS.map(l=>l.d).sort().at(-1));
+
 let marca='Todas';
-const ks=['Todas',...G.map(g=>g.k)];
+const ks=['Todas',...Object.keys(MARCAS)];
 try{const s=localStorage.getItem('lac-marca');if(ks.includes(s))marca=s}catch(e){}
 function chips(){$('chips').innerHTML=ks.map(k=>`<button class="${k===marca?'on':''}" data-k="${k}">${k}</button>`).join('')}
 function draw(){
-const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0;
-const h=G.filter(g=>marca==='Todas'||g.k===marca).map(g=>{
-const its=g.it.filter(([m,nt,p])=>{const t=norm(g.k+' '+m+' '+nt+' '+p.map(x=>x[1]).join(' '));return w.every(x=>t.includes(x))});
-n+=its.length;if(!its.length)return'';
-return `<h2>${g.k} <small>${g.sub}</small></h2>`+its.map(([m,nt,p])=>`<div class="card" style="--c:${g.c}"><div class="top"><span class="nm">${m}</span></div>${nt?`<div class="nt">${nt}</div>`:''}<div class="pr">${p.map(([v,cs])=>`<div class="p"><span class="v">${brl(v)}</span>${cs.split(' ').filter(Boolean).reduce((a,c)=>(c.startsWith('(')||c==='un.)'?a[a.length-1]+=' '+c:a.push(c),a),[]).map(c=>`<span class="cor">${c}</span>`).join('')}</div>`).join('')}</div></div>`).join('')}).join('');
+const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0,h='';
+for(const mk of ks.slice(1)){if(marca!=='Todas'&&mk!==marca)continue;
+const its=ALL.filter(o=>o.mk===mk&&w.every(x=>norm(o.mk+' '+o.m+' '+o.nt+' '+o.cs.map(c=>c.cor+' '+c.f).join(' ')).includes(x)));
+if(!its.length){if(marca===mk&&!w.length)h+=`<h2>${mk}</h2><div class="empty">Nenhum aparelho nesta categoria na última atualização.</div>`;continue}n+=its.length;const M=MARCAS[mk]||{c:'#6d28d9',sub:''};
+h+=`<h2>${mk} <small>${M.sub}</small></h2>`+its.map(o=>`<button class="card" style="--c:${M.c}" data-i="${ALL.indexOf(o)}"><div class="top"><span class="nm">${esc(o.m)}</span>${o.rows.length>1?`<span class="from">a partir de <b>${brl(o.min)}</b></span>`:''}</div>${o.bat?`<div class="bat">🔋 Saúde da bateria: ${esc(o.bat)}</div>`:''}${o.nt?`<div class="nt">${esc(o.nt)}</div>`:''}<div class="rows">${o.rows.map(r=>`<div class="row"><span class="v">${brl(r.v)}</span><span class="dt">atualizado ${dCurto(r.d)}</span><span class="fn">${esc(r.f)}</span>${r.cs.map(c=>`<span class="cor">${esc(c)}</span>`).join('')}</div>`).join('')}</div><div class="cta">Toque para comprar →</div></button>`).join('')}
 $('list').innerHTML=h||'<div class="empty">Nenhum modelo encontrado</div>';
 $('cnt').textContent=n+' modelo'+(n===1?'':'s');
 }
+
+/* checkout */
+let atual=null;
+function abrir(o){atual=o;const M=MARCAS[o.mk]||{c:'#6d28d9'};const ck=$('ck');ck.style.setProperty('--c',M.c);
+$('ck-mk').textContent=o.mk;$('ck-nm').textContent=o.m;$('ck-nt').textContent=[o.bat&&'🔋 Bateria '+o.bat,o.nt].filter(Boolean).join(' · ');
+$('ck-op').innerHTML=o.cs.map((c,i)=>`<label class="opt"><input type="radio" name="cor" value="${i}"${i?'':' checked'}><span class="on">${esc(c.cor)}<span class="meta">atualizado ${dBR(c.d)} · ${esc(c.f)}</span></span><span class="pv">${brl(c.v)}</span></label>`).join('');
+upd();ck.showModal()}
+function upd(){const o=atual,c=o.cs[+document.querySelector('#ck-op input:checked').value];
+$('ck-sum').innerHTML=`<div><span>Modelo</span><b>${esc(o.m)}</b></div>${o.bat?`<div><span>Bateria</span><b>${esc(o.bat)}</b></div>`:''}<div><span>Cor</span><b>${esc(c.cor)}</b></div><div><span>Preço de</span><span>${dBR(c.d)}</span></div><div class="tot"><span>Total</span><span>${brl(c.v)}</span></div>`;
+const msg=`Olá! Tenho interesse neste aparelho:\n\n📱 ${o.m} (${o.mk==='Seminovos'?'seminovo':'lacrado'})${o.nt?` · ${o.nt}`:''}${o.bat?`\n🔋 Saúde da bateria: ${o.bat}`:''}\n🎨 Cor: ${c.cor}\n💰 Valor: ${brl(c.v)} (preço de ${dBR(c.d)})\n\nAinda está disponível?`;
+$('ck-msg').textContent=msg;$('ck-wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`}
+$('ck-op').addEventListener('change',upd);
+$('ck-x').addEventListener('click',()=>$('ck').close());
+$('ck').addEventListener('click',e=>{if(e.target===$('ck'))$('ck').close()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)abrir(ALL[+b.dataset.i])});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca=b.dataset.k;try{localStorage.setItem('lac-marca',marca)}catch(x){}chips();draw()});
 $('q').addEventListener('input',draw);
 chips();draw();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
