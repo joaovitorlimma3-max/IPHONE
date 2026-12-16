@@ -103,157 +103,11 @@ const MARCAS={
 'Xiaomi / Redmi':{c:'#f97316',sub:'lacrados globais · loja não dá garantia'}
 };
 
-/* Listas dos fornecedores.
-   Para atualizar: adicione um novo bloco {f:'Fornecedor', d:'AAAA-MM-DD', it:[...]}.
+/* Os preços ficam no arquivo precos.json do repositório joaovitorlimma3-max/IPHONE.
+   Para atualizar o site, basta editar esse arquivo no GitHub: o site lê a versão mais nova ao abrir.
    Cada item: [Categoria, Modelo, Observação, [[preço,'Cor, Cor'], ...], Bateria]
-   Categoria: 'Lacrados', 'Seminovos' ou 'Xiaomi / Redmi'.
-   Bateria (só seminovos): ex. '89%'.
-   Exemplo de seminovo: ['Seminovos','iPhone 15 Pro 128 GB','',[[4200,'Preto']],'89%'],
-   O site junta tudo e mostra só o MENOR preço de cada modelo + cor. */
-const LISTAS=[
-{f:'Hamadi Cell',d:'2026-12-16',it:[
-['Seminovos','iPhone 11 64 GB','',[[1050,'Preto, Branco, Roxo']],'84% a 100%'],
-['Seminovos','iPhone 12 128 GB','',[[1350,'Azul, Preto, Branco, Rosa, Roxo, Verde']],'84% a 100%'],
-['Seminovos','iPhone 12 256 GB','',[[1500,'Branco']],'84% a 100%'],
-['Seminovos','iPhone 12 Pro 128 GB','',[[1700,'Azul, Preto, Branco, Dourado']],'84% a 100%'],
-['Seminovos','iPhone 12 Pro 256 GB','',[[1790,'Azul, Preto, Branco, Dourado']],'84% a 100%'],
-['Seminovos','iPhone 12 Pro Max 128 GB','',[[1970,'Preto, Azul']],'84% a 100%'],
-['Seminovos','iPhone 12 Pro Max 256 GB','',[[2250,'Branco, Dourado, Azul']],'84% a 100%'],
-['Seminovos','iPhone 13 128 GB','',[[1620,'Preto, Verde, Vermelho, Azul'],[1690,'Branco'],[1750,'Rosa']],'84% a 100%'],
-['Seminovos','iPhone 13 256 GB','',[[1900,'Branco, Preto, Azul']],'84% a 100%'],
-['Seminovos','iPhone 13 512 GB','',[[2000,'Branco']],'84% a 100%'],
-['Seminovos','iPhone 13 Pro 128 GB','',[[2300,'Preto, Azul, Verde']],'84% a 100%'],
-['Seminovos','iPhone 13 Pro 256 GB','',[[2400,'Azul, Preto']],'84% a 100%'],
-['Seminovos','iPhone 13 Pro Max 128 GB','',[[2580,'Azul, Preto, Dourado, Verde']],'84% a 100%'],
-['Seminovos','iPhone 13 Pro Max 256 GB','',[[2750,'Preto, Verde, Azul']],'84% a 100%'],
-['Seminovos','iPhone 13 Pro Max 512 GB','',[[2850,'Dourado, Azul, Preto, Verde']],'84% a 100%'],
-['Seminovos','iPhone 14 128 GB','',[[1880,'Branco, Azul, Preto, Roxo'],[1800,'Rosa']],'84% a 100%'],
-['Seminovos','iPhone 14 256 GB','',[[2200,'Branco, Roxo, Azul, Preto']],'84% a 100%'],
-['Seminovos','iPhone 14 Plus 128 GB','',[[2000,'Preto, Rosa, Azul, Roxo'],[2100,'Branco']],'84% a 100%'],
-['Seminovos','iPhone 14 Plus 256 GB','',[[2200,'Preto, Azul, Vermelho']],'84% a 100%'],
-['Seminovos','iPhone 14 Pro 128 GB','',[[2580,'Roxo, Preto']],'84% a 100%'],
-['Seminovos','iPhone 14 Pro 256 GB','',[[2700,'Roxo, Preto, Branco, Dourado']],'84% a 100%'],
-['Seminovos','iPhone 14 Pro 512 GB','',[[2800,'Roxo, Preto, Dourado, Branco']],'84% a 100%'],
-['Seminovos','iPhone 14 Pro 1 TB','',[[3050,'Roxo, Preto, Dourado, Branco']],'84% a 100%'],
-['Seminovos','iPhone 14 Pro Max 128 GB','',[[2900,'Dourado, Roxo, Preto']],'84% a 100%'],
-['Seminovos','iPhone 14 Pro Max 256 GB','',[[3150,'Roxo, Preto, Dourado']],'84% a 100%'],
-['Seminovos','iPhone 14 Pro Max 512 GB','',[[3650,'Preto, Dourado']],'84% a 100%'],
-['Seminovos','iPhone 15 128 GB','',[[2510,'Azul, Verde, Preto'],[2530,'Rosa']],'84% a 100%'],
-['Seminovos','iPhone 15 256 GB','',[[2750,'Azul, Preto']],'84% a 100%'],
-['Seminovos','iPhone 15 Plus 128 GB','',[[2600,'Azul, Preto, Rosa']],'84% a 100%'],
-['Seminovos','iPhone 15 Pro 128 GB','',[[3150,'Natural, Branco, Azul, Preto']],'84% a 100%'],
-['Seminovos','iPhone 15 Pro 256 GB','',[[3350,'Azul, Preto']],'84% a 100%'],
-['Seminovos','iPhone 15 Pro 512 GB','',[[3850,'Azul, Preto']],'84% a 100%'],
-['Seminovos','iPhone 15 Pro 1 TB','',[[3950,'Preto']],'84% a 100%'],
-['Seminovos','iPhone 15 Pro Max 256 GB','',[[3750,'Azul, Preto'],[3800,'Natural, Branco']],'84% a 100%'],
-['Seminovos','iPhone 15 Pro Max 512 GB','',[[3950,'Natural, Preto, Branco']],'84% a 100%'],
-['Seminovos','iPhone 16 128 GB','',[[3450,'Branco, Preto, Azul'],[3500,'Rosa']],'84% a 100%'],
-['Seminovos','iPhone 16 256 GB','',[[3920,'Branco, Rosa, Verde']],'84% a 100%'],
-['Seminovos','iPhone 16 Plus 128 GB','',[[3750,'Preto, Azul'],[3850,'Rosa']],'84% a 100%'],
-['Seminovos','iPhone 16 Plus 256 GB','',[[4240,'Rosa, Preto']],'84% a 100%'],
-['Seminovos','iPhone 16 Pro 128 GB','',[[4000,'Natural, Preto, Branco, Deserto']],'84% a 100%'],
-['Seminovos','iPhone 16 Pro 256 GB','',[[4550,'Natural, Preto, Branco, Deserto']],'84% a 100%'],
-['Seminovos','iPhone 16 Pro Max 256 GB','',[[4650,'Preto, Natural'],[4700,'Branco, Deserto']],'84% a 100%'],
-['Seminovos','iPhone 16 Pro Max 512 GB','',[[5350,'Preto, Deserto']],'84% a 100%'],
-['Seminovos','iPhone 16 Pro Max 1 TB','',[[5450,'Deserto, Preto']],'84% a 100%'],
-['Seminovos','iPhone 17 256 GB','',[[4570,'Preto, Lavanda, Azul']],'84% a 100%'],
-['Seminovos','iPhone 17 Pro 256 GB','',[[6150,'Laranja'],[6200,'Azul'],[6450,'Branco']],'84% a 100%'],
-['Seminovos','iPhone 17 Pro Max 256 GB','',[[6800,'Laranja'],[6850,'Azul'],[7000,'Branco']],'84% a 100%'],
-['Seminovos','iPhone 17 Pro Max 512 GB','',[[7400,'Laranja, Azul']],'84% a 100%'],
-]},
-{f:'Banana Shop',d:'2026-12-16',it:[
-['Seminovos','iPhone 17 Pro Max 256 GB','',[[6990,'Laranja']],'100%'],
-['Seminovos','iPhone 17 Pro 256 GB','',[[6300,'Laranja']],'85% a 99%'],
-['Seminovos','iPhone 16 Pro Max 256 GB','',[[4800,'Deserto, Natural, Branco']],'85% a 99%'],
-['Seminovos','iPhone 16 Pro 128 GB','',[[3950,'Deserto, Preto, Branco']],'85% a 99%'],
-['Seminovos','iPhone 15 Pro Max 256 GB','',[[3800,'Azul, Preto, Branco, Natural']],'85% a 99%'],
-['Seminovos','iPhone 15 Pro 256 GB','',[[3600,'Branco, Natural, Preto, Azul']],'85% a 99%'],
-['Seminovos','iPhone 15 Pro 128 GB','',[[3150,'Branco, Natural, Preto, Azul']],'85% a 99%'],
-['Seminovos','iPhone 15 128 GB','',[[2530,'Preto, Rosa, Amarelo']],'85% a 95%'],
-['Seminovos','iPhone 14 Pro Max 256 GB','',[[3150,'Branco, Roxo, Preto, Dourado']],'85% a 95%'],
-['Seminovos','iPhone 14 Pro Max 128 GB','',[[2950,'Branco, Roxo, Preto, Dourado']],'85% a 95%'],
-['Seminovos','iPhone 14 Pro 512 GB','',[[2800,'Preto, Roxo']],'85% a 95%'],
-['Seminovos','iPhone 14 Pro 256 GB','',[[2750,'Branco, Dourado, Preto, Roxo']],'85% a 95%'],
-['Seminovos','iPhone 14 Pro 128 GB','',[[2550,'Roxo, Preto']],'85% a 95%'],
-['Seminovos','iPhone 14 Plus 128 GB','',[[2000,'Roxo, Azul, Preto, Vermelho']],'85% a 99%'],
-['Seminovos','iPhone 14 128 GB','',[[1820,'Branco'],[1750,'Preto'],[1780,'Azul']],'85% a 99%'],
-['Seminovos','iPhone 13 Pro Max 512 GB','',[[2880,'Branco, Dourado, Preto, Azul, Verde']],'85% a 95%'],
-['Seminovos','iPhone 13 Pro Max 256 GB','',[[2780,'Preto, Azul, Verde']],'85% a 95%'],
-['Seminovos','iPhone 13 Pro Max 128 GB','',[[2600,'Preto, Azul, Verde']],'85% a 95%'],
-['Seminovos','iPhone 13 Pro 256 GB','',[[2400,'Azul, Preto']],'85% a 95%'],
-['Seminovos','iPhone 13 Pro 128 GB','',[[2300,'Preto, Dourado']],'85% a 95%'],
-['Seminovos','iPhone 13 128 GB','',[[1700,'Branco, Preto, Azul, Vermelho'],[1750,'Rosa']],'85% a 95%'],
-['Seminovos','iPhone 12 Pro Max 256 GB','',[[2300,'Preto, Azul']],'85% a 95%'],
-['Seminovos','iPhone 12 Pro Max 128 GB','',[[1980,'Preto'],[2050,'Branco, Dourado']],'85% a 95%'],
-['Seminovos','iPhone 12 Pro 256 GB','',[[1800,'Branco, Preto, Azul, Dourado']],'85% a 95%'],
-['Seminovos','iPhone 12 128 GB','',[[1400,'Branco'],[1350,'Preto, Azul']],'85% a 95%'],
-]},
-{f:'Dragon Cel',d:'2026-12-16',it:[
-['Seminovos','iPhone 17 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[6800,'Laranja'],[6850,'Azul']],'acima de 80%'],
-['Seminovos','iPhone 17 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[6300,'Laranja'],[6400,'Azul, Prata']],'acima de 80%'],
-['Seminovos','iPhone 16 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4750,'Deserto'],[4800,'Preto']],'acima de 80%'],
-['Seminovos','iPhone 16 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4350,'Deserto']],'acima de 80%'],
-['Seminovos','iPhone 16 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4100,'Deserto, Preto, Natural, Branco']],'acima de 80%'],
-['Seminovos','iPhone 16 Plus 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3950,'Rosa, Preto']],'acima de 80%'],
-['Seminovos','iPhone 16 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3900,'Azul, Preto']],'acima de 80%'],
-['Seminovos','iPhone 16 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3600,'Azul, Preto, Verde']],'acima de 80%'],
-['Seminovos','iPhone 16e 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2350,'Preto']],'acima de 80%'],
-['Seminovos','iPhone 15 Pro Max 512 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4050,'Preto, Azul']],'acima de 80%'],
-['Seminovos','iPhone 15 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3850,'Preto, Azul']],'acima de 80%'],
-['Seminovos','iPhone 15 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3550,'Azul, Preto']],'acima de 80%'],
-['Seminovos','iPhone 15 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3200,'Azul, Preto']],'acima de 80%'],
-['Seminovos','iPhone 15 Plus 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2750,'Preto, Rosa']],'acima de 80%'],
-['Seminovos','iPhone 15 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2600,'Verde, Azul'],[2700,'Rosa, Preto']],'acima de 80%'],
-['Seminovos','iPhone 14 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3300,'Roxo, Preto']],'acima de 80%'],
-['Seminovos','iPhone 14 Pro Max 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3000,'Roxo, Preto']],'acima de 80%'],
-['Seminovos','iPhone 14 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2850,'Preto, Roxo']],'acima de 80%'],
-['Seminovos','iPhone 14 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2650,'Roxo, Preto']],'acima de 80%'],
-['Seminovos','iPhone 14 Plus 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2200,'Vermelho, Lilás, Azul, Preto']],'acima de 80%'],
-['Seminovos','iPhone 14 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[1950,'Preto, Lilás, Azul, Vermelho, Amarelo']],'acima de 80%'],
-['Seminovos','iPhone 13 Pro Max 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2650,'Preto, Verde, Azul, Dourado, Branco']],'acima de 80%'],
-['Seminovos','iPhone 13 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2450,'Azul, Preto, Branco, Verde, Dourado']],'acima de 80%'],
-['Seminovos','iPhone 13 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[1800,'Verde, Preto, Azul']],'acima de 80%'],
-]},
-{f:'ALL CELL',d:'2026-12-16',it:[
-['Lacrados','MacBook Neo 8/256 GB','13 polegadas',[[5300,'Branco, Azul, Verde, Rosa']]],
-['Lacrados','iPhone Duo 256 GB','',[[14800,'Céu Noturno']]],
-['Lacrados','iPhone 18 Pro Max 512 GB','eSIM americano',[[10500,'Bordô'],[10400,'Azul, Preto, Branco']]],
-['Lacrados','iPhone 18 Pro Max 256 GB','eSIM americano',[[8850,'Bordô'],[8500,'Preto'],[8700,'Branco, Azul']]],
-['Lacrados','iPhone 18 Pro 256 GB','eSIM americano · poucas peças',[[8300,'Bordô'],[8150,'Preto'],[8200,'Azul']]],
-['Lacrados','iPhone 17 Pro Max 256 GB','',[[7600,'Laranja'],[7800,'Azul']]],
-['Lacrados','iPhone 17 256 GB','indiano',[[5600,'Branco, Roxo'],[5500,'Preto, Verde']]],
-['Lacrados','iPhone 16 128 GB','indiano',[[4550,'Preto, Verde']]],
-['Lacrados','iPhone 15 128 GB','HN',[[3850,'Preto, Azul']]],
-['Lacrados','iPad 11 A16 128 GB','',[[3100,'Azul']]],
-['Lacrados','Apple Watch S12 42mm','',[[2800,'Preto, Cinza, Bronze']]],
-['Lacrados','AirPods Pro 3','',[[1500,'Branco']]],
-['Xiaomi / Redmi','Redmi Pad 2 8/256 Wi-Fi','',[[1480,'Preto, Verde'],[1500,'Roxo']]],
-['Xiaomi / Redmi','Redmi A5 3/64 4G','',[[770,'Preto, Azul, Verde']]],
-['Xiaomi / Redmi','Poco A7 Pro 3/64 GB','',[[750,'Preto, Azul']]],
-['Xiaomi / Redmi','A7 Pro 4/128 4G','',[[850,'Preto']]],
-['Xiaomi / Redmi','Redmi 15C 8/256 4G','',[[1120,'Preto, Verde']]],
-['Xiaomi / Redmi','Redmi 17 4/128 4G','',[[1120,'Azul, Roxo']]],
-['Xiaomi / Redmi','Redmi 17 6/256 4G','',[[1350,'Preto, Azul, Roxo']]],
-['Xiaomi / Redmi','Note 15 8/256 4G','',[[1520,'Preto, Azul, Roxo']]],
-['Xiaomi / Redmi','Note 15 Pro 8/256 5G','',[[2020,'Preto']]],
-['Xiaomi / Redmi','Note 17 4/128 4G','',[[1200,'Preto, Azul, Roxo']]],
-['Xiaomi / Redmi','Note 17 6/128 4G','',[[1250,'Preto, Azul, Roxo']]],
-['Xiaomi / Redmi','Note 17 8/256 4G','',[[1500,'Roxo (1 un.)'],[1570,'Preto']]],
-['Xiaomi / Redmi','Note 17 Pro 8/256 5G','',[[2150,'Preto, Azul, Laranja']]],
-['Xiaomi / Redmi','Poco C71 4/64 GB','',[[750,'Preto, Azul, Dourado']]],
-['Xiaomi / Redmi','Poco C71 4/128 4G','',[[850,'Preto, Azul']]],
-['Xiaomi / Redmi','Poco C85 8/256 4G','',[[1150,'Preto']]],
-['Xiaomi / Redmi','Poco M8 Pro 12/512 5G','',[[2250,'Preto, Titânio, Verde']]],
-['Xiaomi / Redmi','Poco X7 Pro 12/512 5G','',[[2450,'Preto'],[2400,'Verde']]],
-['Xiaomi / Redmi','Poco X8 8/256 5G','',[[2030,'Preto, Branco']]],
-['Xiaomi / Redmi','Poco X8 12/256 5G','',[[2150,'Preto, Branco, Laranja']]],
-['Xiaomi / Redmi','Poco X8 Pro 8/256 5G','',[[2600,'Branco, Preto']]],
-['Xiaomi / Redmi','Poco X8 Pro 12/512 5G','',[[2820,'Branco, Preto']]],
-['Xiaomi / Redmi','Poco X8 Pro Max 12/256 5G','NFC',[[3150,'Preto, Branco']]],
-['Xiaomi / Redmi','Poco X8 Pro Max 12/512','',[[3530,'Branco, Preto']]],
-['Xiaomi / Redmi','Poco F9 Pro 12/512 5G','',[[4700,'Preto, Branco']]],
-]}
-];
+   Categoria: 'Lacrados', 'Seminovos' ou 'Xiaomi / Redmi'. O site mostra só o MENOR preço de cada modelo + cor. */
+const PRECOS=['https://raw.githubusercontent.com/joaovitorlimma3-max/IPHONE/main/precos.json','precos.json'];
 /* ===== FIM DA CONFIGURAÇÃO ===== */
 
 const $=i=>document.getElementById(i),brl=n=>'R$ '+n.toLocaleString('pt-BR');
@@ -262,6 +116,8 @@ const dBR=d=>{const[a,m,x]=d.split('-');return `${x}/${m}/${a}`},dCurto=d=>dBR(d
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* junta as listas: 1 cartão por modelo, menor preço por cor */
+let ALL=[];
+function montar(LISTAS){
 const mods=new Map();
 for(const L of LISTAS)for(const[mk,m,nt,ps,bat='']of L.it){
 const key=norm(mk+'|'+m);
@@ -271,11 +127,12 @@ for(const[v,cs]of ps)for(const raw of cs.split(',').map(s=>s.trim()).filter(Bool
 const ck=norm(raw.replace(/\s*\(.*\)/,'')),cur=o.cores.get(ck);
 if(!cur||v<cur.v||(v===cur.v&&L.d>cur.d))o.cores.set(ck,{cor:raw,v,d:L.d,f:L.f,bat,nt});
 }}
-const ALL=[...mods.values()].map(o=>{
+ALL=[...mods.values()].map(o=>{
 const cs=[...o.cores.values()].sort((a,b)=>a.v-b.v);
 const g=new Map();for(const c of cs){const k=c.v+'|'+c.d+'|'+c.f+'|'+c.bat;if(!g.has(k))g.set(k,{v:c.v,d:c.d,f:c.f,bat:c.bat,cs:[]});g.get(k).cs.push(c.cor)}
 return{...o,cs,rows:[...g.values()],min:cs[0].v}});
 $('upd').textContent=dBR(LISTAS.map(l=>l.d).sort().at(-1));
+}
 
 let marca='Todas';
 const ks=['Todas',...Object.keys(MARCAS)];
@@ -307,7 +164,10 @@ $('ck').addEventListener('click',e=>{if(e.target===$('ck'))$('ck').close()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)abrir(ALL[+b.dataset.i])});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca=b.dataset.k;try{localStorage.setItem('lac-marca',marca)}catch(x){}chips();draw()});
 $('q').addEventListener('input',draw);
-chips();draw();
+chips();$('list').innerHTML='<div class="empty">Carregando preços…</div>';
+(async()=>{for(const u of PRECOS){try{const r=await fetch(u+(u.startsWith('http')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)continue;const j=await r.json();
+montar(j.listas.map(l=>({f:l.fornecedor,d:l.data,it:l.itens})));draw();return}catch(e){}}
+$('list').innerHTML='<div class="empty">Não foi possível carregar os preços. Tente novamente.</div>'})();
 }
 </script>
 </body>
