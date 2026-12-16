@@ -104,11 +104,11 @@ const MARCAS={
 'Garmin':{c:'#0f172a',sub:'relógios Garmin novos'}
 };
 
-/* Os preços ficam no arquivo precos.json do repositório joaovitorlimma3-max/IPHONE.
-   Para atualizar o site, basta editar esse arquivo no GitHub: o site lê a versão mais nova ao abrir.
+/* Os preços ficam no arquivo precos.json, na mesma pasta deste index.html (repositório TEsteeses/iphone-lista).
+   Para atualizar o site, basta editar esse arquivo no GitHub: a Vercel publica sozinha.
    Cada item: [Categoria, Modelo, Observação, [[preço,'Cor, Cor'], ...], Bateria]
    Categoria: 'Lacrados', 'Seminovos', 'Xiaomi / Redmi' ou 'Garmin'. O site mostra só o MENOR preço de cada modelo + cor. */
-const PRECOS=['https://raw.githubusercontent.com/joaovitorlimma3-max/IPHONE/main/precos.json','precos.json'];
+const PRECOS=['precos.json'];
 /* ===== FIM DA CONFIGURAÇÃO ===== */
 
 const $=i=>document.getElementById(i),brl=n=>'R$ '+n.toLocaleString('pt-BR');
