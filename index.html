@@ -3,61 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lacrados · Lista de preços</title>
+<title>Lista de preços</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ff,#120d24);--card:light-dark(#fff,#1e1636);--ink:light-dark(#15102a,#f3efff);--mut:light-dark(#5d5677,#b3abcf);--line:light-dark(#e7e2f7,#2e2550);--pri:#6d28d9;--acc:#ff2e93;--wa:#1fa855}
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--soft:#f3f4f6;--wa:#16a34a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:linear-gradient(135deg,#6d28d9,#ff2e93);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 16px #0003}
-h1{margin:0;font-size:26px;line-height:1.05;font-weight:800}
-header p{margin:4px 0 12px;font-size:13px;opacity:.92}
-header p b{background:#fff3;padding:1px 8px;border-radius:99px}
-#q{width:100%;font:16px Manrope,sans-serif;padding:12px 14px;border:0;border-radius:12px;background:#fff;color:#15102a;outline:3px solid transparent}
-#q:focus{outline-color:#ffe14a}
+header{background:#fff;color:var(--ink);padding:18px 16px 14px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);box-shadow:0 2px 10px #0000000d}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 12px;font-size:13px;color:var(--mut)}
+header p b{background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:1px 8px;border-radius:99px}
+#q{width:100%;font:16px Manrope,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);outline:2px solid transparent}
+#q:focus{outline-color:#9ca3af;background:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
-.chips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:2px solid #fff8;background:#fff2;color:#fff;font:700 14px Manrope,sans-serif;cursor:pointer}
-.chips button.on{background:#fff;color:#6d28d9;border-color:#fff}
+.chips button{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;color:#374151;font:700 14px Manrope,sans-serif;cursor:pointer}
+.chips button.on{background:#111827;color:#fff;border-color:#111827}
 main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
 .cnt{font-size:13px;color:var(--mut);margin:0 4px 10px}
 h2{font-size:15px;margin:22px 4px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h2 small{font-weight:500;color:var(--mut);font-size:12px}
-.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:0;border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:6px solid var(--c);box-shadow:0 2px 8px #0000000f;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.card:hover{transform:translateY(-1px);box-shadow:0 6px 18px #0000001f}
-.card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line);box-shadow:0 1px 3px #0000000a;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.card:hover{border-color:#d1d5db;box-shadow:0 4px 14px #00000012}
+.card:focus-visible{outline:2px solid #6b7280;outline-offset:2px}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .nm{font-weight:800;font-size:16px}
 .from{font-size:12px;color:var(--mut);white-space:nowrap}
 .from b{color:var(--ink);font-size:14px}
 .nt{font-size:12px;color:var(--mut)}
+.bt{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#e5e7eb;color:#374151;white-space:nowrap}
 .bat{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,transparent)}
 .rows{margin-top:8px;display:grid;gap:7px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
-.v{background:var(--c);color:#fff;font-weight:800;padding:3px 10px;border-radius:8px;font-size:15px;white-space:nowrap}
+.v{background:#111827;color:#fff;font-weight:800;padding:3px 10px;border-radius:8px;font-size:15px;white-space:nowrap}
 .dt{font-size:11px;color:var(--mut);white-space:nowrap}
 .fn{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);padding:1px 7px;border-radius:99px;white-space:nowrap}
-.cor{font-size:12px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);font-weight:700}
-.cta{margin-top:10px;font-size:12px;font-weight:800;color:var(--c)}
+.cor{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:#374151;font-weight:700}
+.cta{margin-top:10px;font-size:12px;font-weight:800;color:#4b5563}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
 /* checkout */
-dialog{border:0;padding:0;border-radius:18px;width:min(440px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
-dialog::backdrop{background:#120d24b3}
-.ck-h{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#ff2e93));color:#fff;padding:16px 18px;position:relative}
+dialog{border:0;padding:0;border-radius:16px;width:min(440px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#111827a6}
+.ck-h{background:#111827;color:#fff;padding:16px 18px;position:relative}
 .ck-h small{opacity:.9;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .ck-h h3{margin:2px 0 0;font-size:20px;line-height:1.15;padding-right:30px}
-.ck-h .nt{color:#fffd}
-.x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:99px;border:0;background:#fff3;color:#fff;font:800 18px Manrope,sans-serif;cursor:pointer}
+.ck-h .nt{color:#d1d5db}
+.x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:99px;border:0;background:#ffffff26;color:#fff;font:800 18px Manrope,sans-serif;cursor:pointer}
 .ck-b{padding:16px 18px 18px}
 .lbl{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
 .opts{display:grid;gap:8px}
 .opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
-.opt:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
-.opt input{accent-color:var(--c);width:18px;height:18px;margin:0}
+.opt:has(input:checked){border-color:#111827;background:var(--soft)}
+.opt input{accent-color:#111827;width:18px;height:18px;margin:0}
 .opt .on{flex:1;font-weight:800}
 .opt .meta{font-size:11px;color:var(--mut);font-weight:500;display:block}
 .opt .pv{font-weight:800;white-space:nowrap}
-.sum{margin:14px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,transparent);font-size:14px}
+.sum{margin:14px 0;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
 .sum div{display:flex;justify-content:space-between;gap:10px}
 .sum .tot{font-size:18px;font-weight:800;margin-top:4px}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:12px;background:var(--wa);color:#fff;font:800 16px Manrope,sans-serif;text-decoration:none}
@@ -67,7 +68,7 @@ dialog::backdrop{background:#120d24b3}
 </head>
 <body>
 <header>
-<h1>Lacrados · Lista de preços</h1>
+<h1>Lista de preços</h1>
 <p>Última atualização: <b id="upd"></b> · só o menor preço de cada modelo/cor</p>
 <input id="q" type="search" placeholder="Pesquisar modelo (ex: 17 pro max, redmi note 17)" autocomplete="off">
 <div class="chips" id="chips"></div>
@@ -98,7 +99,7 @@ const WHATS='5511992916411';
 /* Categorias: cor do cartão e observação */
 const MARCAS={
 'Lacrados':{c:'#2563eb',sub:'Apple lacrados · 1 ano garantia Apple'},
-'Seminovos':{c:'#0d9488',sub:'com saúde da bateria'},
+'Seminovos':{c:'#0d9488',sub:'vitrine · bateria acima de 80%'},
 'Xiaomi / Redmi':{c:'#f97316',sub:'lacrados globais · loja não dá garantia'}
 };
 
@@ -110,6 +111,109 @@ const MARCAS={
    Exemplo de seminovo: ['Seminovos','iPhone 15 Pro 128 GB','',[[4200,'Preto']],'89%'],
    O site junta tudo e mostra só o MENOR preço de cada modelo + cor. */
 const LISTAS=[
+{f:'Hamadi Cell',d:'2026-12-16',it:[
+['Seminovos','iPhone 11 64 GB','',[[1050,'Preto, Branco, Roxo']],'84% a 100%'],
+['Seminovos','iPhone 12 128 GB','',[[1350,'Azul, Preto, Branco, Rosa, Roxo, Verde']],'84% a 100%'],
+['Seminovos','iPhone 12 256 GB','',[[1500,'Branco']],'84% a 100%'],
+['Seminovos','iPhone 12 Pro 128 GB','',[[1700,'Azul, Preto, Branco, Dourado']],'84% a 100%'],
+['Seminovos','iPhone 12 Pro 256 GB','',[[1790,'Azul, Preto, Branco, Dourado']],'84% a 100%'],
+['Seminovos','iPhone 12 Pro Max 128 GB','',[[1970,'Preto, Azul']],'84% a 100%'],
+['Seminovos','iPhone 12 Pro Max 256 GB','',[[2250,'Branco, Dourado, Azul']],'84% a 100%'],
+['Seminovos','iPhone 13 128 GB','',[[1620,'Preto, Verde, Vermelho, Azul'],[1690,'Branco'],[1750,'Rosa']],'84% a 100%'],
+['Seminovos','iPhone 13 256 GB','',[[1900,'Branco, Preto, Azul']],'84% a 100%'],
+['Seminovos','iPhone 13 512 GB','',[[2000,'Branco']],'84% a 100%'],
+['Seminovos','iPhone 13 Pro 128 GB','',[[2300,'Preto, Azul, Verde']],'84% a 100%'],
+['Seminovos','iPhone 13 Pro 256 GB','',[[2400,'Azul, Preto']],'84% a 100%'],
+['Seminovos','iPhone 13 Pro Max 128 GB','',[[2580,'Azul, Preto, Dourado, Verde']],'84% a 100%'],
+['Seminovos','iPhone 13 Pro Max 256 GB','',[[2750,'Preto, Verde, Azul']],'84% a 100%'],
+['Seminovos','iPhone 13 Pro Max 512 GB','',[[2850,'Dourado, Azul, Preto, Verde']],'84% a 100%'],
+['Seminovos','iPhone 14 128 GB','',[[1880,'Branco, Azul, Preto, Roxo'],[1800,'Rosa']],'84% a 100%'],
+['Seminovos','iPhone 14 256 GB','',[[2200,'Branco, Roxo, Azul, Preto']],'84% a 100%'],
+['Seminovos','iPhone 14 Plus 128 GB','',[[2000,'Preto, Rosa, Azul, Roxo'],[2100,'Branco']],'84% a 100%'],
+['Seminovos','iPhone 14 Plus 256 GB','',[[2200,'Preto, Azul, Vermelho']],'84% a 100%'],
+['Seminovos','iPhone 14 Pro 128 GB','',[[2580,'Roxo, Preto']],'84% a 100%'],
+['Seminovos','iPhone 14 Pro 256 GB','',[[2700,'Roxo, Preto, Branco, Dourado']],'84% a 100%'],
+['Seminovos','iPhone 14 Pro 512 GB','',[[2800,'Roxo, Preto, Dourado, Branco']],'84% a 100%'],
+['Seminovos','iPhone 14 Pro 1 TB','',[[3050,'Roxo, Preto, Dourado, Branco']],'84% a 100%'],
+['Seminovos','iPhone 14 Pro Max 128 GB','',[[2900,'Dourado, Roxo, Preto']],'84% a 100%'],
+['Seminovos','iPhone 14 Pro Max 256 GB','',[[3150,'Roxo, Preto, Dourado']],'84% a 100%'],
+['Seminovos','iPhone 14 Pro Max 512 GB','',[[3650,'Preto, Dourado']],'84% a 100%'],
+['Seminovos','iPhone 15 128 GB','',[[2510,'Azul, Verde, Preto'],[2530,'Rosa']],'84% a 100%'],
+['Seminovos','iPhone 15 256 GB','',[[2750,'Azul, Preto']],'84% a 100%'],
+['Seminovos','iPhone 15 Plus 128 GB','',[[2600,'Azul, Preto, Rosa']],'84% a 100%'],
+['Seminovos','iPhone 15 Pro 128 GB','',[[3150,'Natural, Branco, Azul, Preto']],'84% a 100%'],
+['Seminovos','iPhone 15 Pro 256 GB','',[[3350,'Azul, Preto']],'84% a 100%'],
+['Seminovos','iPhone 15 Pro 512 GB','',[[3850,'Azul, Preto']],'84% a 100%'],
+['Seminovos','iPhone 15 Pro 1 TB','',[[3950,'Preto']],'84% a 100%'],
+['Seminovos','iPhone 15 Pro Max 256 GB','',[[3750,'Azul, Preto'],[3800,'Natural, Branco']],'84% a 100%'],
+['Seminovos','iPhone 15 Pro Max 512 GB','',[[3950,'Natural, Preto, Branco']],'84% a 100%'],
+['Seminovos','iPhone 16 128 GB','',[[3450,'Branco, Preto, Azul'],[3500,'Rosa']],'84% a 100%'],
+['Seminovos','iPhone 16 256 GB','',[[3920,'Branco, Rosa, Verde']],'84% a 100%'],
+['Seminovos','iPhone 16 Plus 128 GB','',[[3750,'Preto, Azul'],[3850,'Rosa']],'84% a 100%'],
+['Seminovos','iPhone 16 Plus 256 GB','',[[4240,'Rosa, Preto']],'84% a 100%'],
+['Seminovos','iPhone 16 Pro 128 GB','',[[4000,'Natural, Preto, Branco, Deserto']],'84% a 100%'],
+['Seminovos','iPhone 16 Pro 256 GB','',[[4550,'Natural, Preto, Branco, Deserto']],'84% a 100%'],
+['Seminovos','iPhone 16 Pro Max 256 GB','',[[4650,'Preto, Natural'],[4700,'Branco, Deserto']],'84% a 100%'],
+['Seminovos','iPhone 16 Pro Max 512 GB','',[[5350,'Preto, Deserto']],'84% a 100%'],
+['Seminovos','iPhone 16 Pro Max 1 TB','',[[5450,'Deserto, Preto']],'84% a 100%'],
+['Seminovos','iPhone 17 256 GB','',[[4570,'Preto, Lavanda, Azul']],'84% a 100%'],
+['Seminovos','iPhone 17 Pro 256 GB','',[[6150,'Laranja'],[6200,'Azul'],[6450,'Branco']],'84% a 100%'],
+['Seminovos','iPhone 17 Pro Max 256 GB','',[[6800,'Laranja'],[6850,'Azul'],[7000,'Branco']],'84% a 100%'],
+['Seminovos','iPhone 17 Pro Max 512 GB','',[[7400,'Laranja, Azul']],'84% a 100%'],
+]},
+{f:'Banana Shop',d:'2026-12-16',it:[
+['Seminovos','iPhone 17 Pro Max 256 GB','',[[6990,'Laranja']],'100%'],
+['Seminovos','iPhone 17 Pro 256 GB','',[[6300,'Laranja']],'85% a 99%'],
+['Seminovos','iPhone 16 Pro Max 256 GB','',[[4800,'Deserto, Natural, Branco']],'85% a 99%'],
+['Seminovos','iPhone 16 Pro 128 GB','',[[3950,'Deserto, Preto, Branco']],'85% a 99%'],
+['Seminovos','iPhone 15 Pro Max 256 GB','',[[3800,'Azul, Preto, Branco, Natural']],'85% a 99%'],
+['Seminovos','iPhone 15 Pro 256 GB','',[[3600,'Branco, Natural, Preto, Azul']],'85% a 99%'],
+['Seminovos','iPhone 15 Pro 128 GB','',[[3150,'Branco, Natural, Preto, Azul']],'85% a 99%'],
+['Seminovos','iPhone 15 128 GB','',[[2530,'Preto, Rosa, Amarelo']],'85% a 95%'],
+['Seminovos','iPhone 14 Pro Max 256 GB','',[[3150,'Branco, Roxo, Preto, Dourado']],'85% a 95%'],
+['Seminovos','iPhone 14 Pro Max 128 GB','',[[2950,'Branco, Roxo, Preto, Dourado']],'85% a 95%'],
+['Seminovos','iPhone 14 Pro 512 GB','',[[2800,'Preto, Roxo']],'85% a 95%'],
+['Seminovos','iPhone 14 Pro 256 GB','',[[2750,'Branco, Dourado, Preto, Roxo']],'85% a 95%'],
+['Seminovos','iPhone 14 Pro 128 GB','',[[2550,'Roxo, Preto']],'85% a 95%'],
+['Seminovos','iPhone 14 Plus 128 GB','',[[2000,'Roxo, Azul, Preto, Vermelho']],'85% a 99%'],
+['Seminovos','iPhone 14 128 GB','',[[1820,'Branco'],[1750,'Preto'],[1780,'Azul']],'85% a 99%'],
+['Seminovos','iPhone 13 Pro Max 512 GB','',[[2880,'Branco, Dourado, Preto, Azul, Verde']],'85% a 95%'],
+['Seminovos','iPhone 13 Pro Max 256 GB','',[[2780,'Preto, Azul, Verde']],'85% a 95%'],
+['Seminovos','iPhone 13 Pro Max 128 GB','',[[2600,'Preto, Azul, Verde']],'85% a 95%'],
+['Seminovos','iPhone 13 Pro 256 GB','',[[2400,'Azul, Preto']],'85% a 95%'],
+['Seminovos','iPhone 13 Pro 128 GB','',[[2300,'Preto, Dourado']],'85% a 95%'],
+['Seminovos','iPhone 13 128 GB','',[[1700,'Branco, Preto, Azul, Vermelho'],[1750,'Rosa']],'85% a 95%'],
+['Seminovos','iPhone 12 Pro Max 256 GB','',[[2300,'Preto, Azul']],'85% a 95%'],
+['Seminovos','iPhone 12 Pro Max 128 GB','',[[1980,'Preto'],[2050,'Branco, Dourado']],'85% a 95%'],
+['Seminovos','iPhone 12 Pro 256 GB','',[[1800,'Branco, Preto, Azul, Dourado']],'85% a 95%'],
+['Seminovos','iPhone 12 128 GB','',[[1400,'Branco'],[1350,'Preto, Azul']],'85% a 95%'],
+]},
+{f:'Dragon Cel',d:'2026-12-16',it:[
+['Seminovos','iPhone 17 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[6800,'Laranja'],[6850,'Azul']],'acima de 80%'],
+['Seminovos','iPhone 17 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[6300,'Laranja'],[6400,'Azul, Prata']],'acima de 80%'],
+['Seminovos','iPhone 16 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4750,'Deserto'],[4800,'Preto']],'acima de 80%'],
+['Seminovos','iPhone 16 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4350,'Deserto']],'acima de 80%'],
+['Seminovos','iPhone 16 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4100,'Deserto, Preto, Natural, Branco']],'acima de 80%'],
+['Seminovos','iPhone 16 Plus 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3950,'Rosa, Preto']],'acima de 80%'],
+['Seminovos','iPhone 16 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3900,'Azul, Preto']],'acima de 80%'],
+['Seminovos','iPhone 16 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3600,'Azul, Preto, Verde']],'acima de 80%'],
+['Seminovos','iPhone 16e 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2350,'Preto']],'acima de 80%'],
+['Seminovos','iPhone 15 Pro Max 512 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[4050,'Preto, Azul']],'acima de 80%'],
+['Seminovos','iPhone 15 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3850,'Preto, Azul']],'acima de 80%'],
+['Seminovos','iPhone 15 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3550,'Azul, Preto']],'acima de 80%'],
+['Seminovos','iPhone 15 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3200,'Azul, Preto']],'acima de 80%'],
+['Seminovos','iPhone 15 Plus 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2750,'Preto, Rosa']],'acima de 80%'],
+['Seminovos','iPhone 15 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2600,'Verde, Azul'],[2700,'Rosa, Preto']],'acima de 80%'],
+['Seminovos','iPhone 14 Pro Max 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3300,'Roxo, Preto']],'acima de 80%'],
+['Seminovos','iPhone 14 Pro Max 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[3000,'Roxo, Preto']],'acima de 80%'],
+['Seminovos','iPhone 14 Pro 256 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2850,'Preto, Roxo']],'acima de 80%'],
+['Seminovos','iPhone 14 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2650,'Roxo, Preto']],'acima de 80%'],
+['Seminovos','iPhone 14 Plus 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2200,'Vermelho, Lilás, Azul, Preto']],'acima de 80%'],
+['Seminovos','iPhone 14 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[1950,'Preto, Lilás, Azul, Vermelho, Amarelo']],'acima de 80%'],
+['Seminovos','iPhone 13 Pro Max 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2650,'Preto, Verde, Azul, Dourado, Branco']],'acima de 80%'],
+['Seminovos','iPhone 13 Pro 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[2450,'Azul, Preto, Branco, Verde, Dourado']],'acima de 80%'],
+['Seminovos','iPhone 13 128 GB','grade A: bateria 85%+ · grade B: 80%+ · garantia 30 dias',[[1800,'Verde, Preto, Azul']],'acima de 80%'],
+]},
 {f:'ALL CELL',d:'2026-12-16',it:[
 ['Lacrados','MacBook Neo 8/256 GB','13 polegadas',[[5300,'Branco, Azul, Verde, Rosa']]],
 ['Lacrados','iPhone Duo 256 GB','',[[14800,'Céu Noturno']]],
@@ -160,16 +264,16 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 /* junta as listas: 1 cartão por modelo, menor preço por cor */
 const mods=new Map();
 for(const L of LISTAS)for(const[mk,m,nt,ps,bat='']of L.it){
-const key=norm(mk+'|'+m+'|'+bat);
-if(!mods.has(key))mods.set(key,{mk,m,nt,bat,cores:new Map()});
+const key=norm(mk+'|'+m);
+if(!mods.has(key))mods.set(key,{mk,m,nt,cores:new Map()});
 const o=mods.get(key);if(nt&&!o.nt)o.nt=nt;
 for(const[v,cs]of ps)for(const raw of cs.split(',').map(s=>s.trim()).filter(Boolean)){
 const ck=norm(raw.replace(/\s*\(.*\)/,'')),cur=o.cores.get(ck);
-if(!cur||v<cur.v||(v===cur.v&&L.d>cur.d))o.cores.set(ck,{cor:raw,v,d:L.d,f:L.f});
+if(!cur||v<cur.v||(v===cur.v&&L.d>cur.d))o.cores.set(ck,{cor:raw,v,d:L.d,f:L.f,bat,nt});
 }}
 const ALL=[...mods.values()].map(o=>{
 const cs=[...o.cores.values()].sort((a,b)=>a.v-b.v);
-const g=new Map();for(const c of cs){const k=c.v+'|'+c.d+'|'+c.f;if(!g.has(k))g.set(k,{v:c.v,d:c.d,f:c.f,cs:[]});g.get(k).cs.push(c.cor)}
+const g=new Map();for(const c of cs){const k=c.v+'|'+c.d+'|'+c.f+'|'+c.bat;if(!g.has(k))g.set(k,{v:c.v,d:c.d,f:c.f,bat:c.bat,cs:[]});g.get(k).cs.push(c.cor)}
 return{...o,cs,rows:[...g.values()],min:cs[0].v}});
 $('upd').textContent=dBR(LISTAS.map(l=>l.d).sort().at(-1));
 
@@ -182,7 +286,7 @@ const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0,h='';
 for(const mk of ks.slice(1)){if(marca!=='Todas'&&mk!==marca)continue;
 const its=ALL.filter(o=>o.mk===mk&&w.every(x=>norm(o.mk+' '+o.m+' '+o.nt+' '+o.cs.map(c=>c.cor+' '+c.f).join(' ')).includes(x)));
 if(!its.length){if(marca===mk&&!w.length)h+=`<h2>${mk}</h2><div class="empty">Nenhum aparelho nesta categoria na última atualização.</div>`;continue}n+=its.length;const M=MARCAS[mk]||{c:'#6d28d9',sub:''};
-h+=`<h2>${mk} <small>${M.sub}</small></h2>`+its.map(o=>`<button class="card" style="--c:${M.c}" data-i="${ALL.indexOf(o)}"><div class="top"><span class="nm">${esc(o.m)}</span>${o.rows.length>1?`<span class="from">a partir de <b>${brl(o.min)}</b></span>`:''}</div>${o.bat?`<div class="bat">🔋 Saúde da bateria: ${esc(o.bat)}</div>`:''}${o.nt?`<div class="nt">${esc(o.nt)}</div>`:''}<div class="rows">${o.rows.map(r=>`<div class="row"><span class="v">${brl(r.v)}</span><span class="dt">atualizado ${dCurto(r.d)}</span><span class="fn">${esc(r.f)}</span>${r.cs.map(c=>`<span class="cor">${esc(c)}</span>`).join('')}</div>`).join('')}</div><div class="cta">Toque para comprar →</div></button>`).join('')}
+h+=`<h2>${mk} <small>${M.sub}</small></h2>`+its.map(o=>`<button class="card" style="--c:${M.c}" data-i="${ALL.indexOf(o)}"><div class="top"><span class="nm">${esc(o.m)}</span>${o.rows.length>1?`<span class="from">a partir de <b>${brl(o.min)}</b></span>`:''}</div>${o.mk!=='Seminovos'&&o.nt?`<div class="nt">${esc(o.nt)}</div>`:''}<div class="rows">${o.rows.map(r=>`<div class="row"><span class="v">${brl(r.v)}</span><span class="dt">atualizado ${dCurto(r.d)}</span><span class="fn">${esc(r.f)}</span>${r.bat?`<span class="bt">🔋 ${esc(r.bat)}</span>`:''}${r.cs.map(c=>`<span class="cor">${esc(c)}</span>`).join('')}</div>`).join('')}</div><div class="cta">Toque para comprar →</div></button>`).join('')}
 $('list').innerHTML=h||'<div class="empty">Nenhum modelo encontrado</div>';
 $('cnt').textContent=n+' modelo'+(n===1?'':'s');
 }
@@ -190,12 +294,12 @@ $('cnt').textContent=n+' modelo'+(n===1?'':'s');
 /* checkout */
 let atual=null;
 function abrir(o){atual=o;const M=MARCAS[o.mk]||{c:'#6d28d9'};const ck=$('ck');ck.style.setProperty('--c',M.c);
-$('ck-mk').textContent=o.mk;$('ck-nm').textContent=o.m;$('ck-nt').textContent=[o.bat&&'🔋 Bateria '+o.bat,o.nt].filter(Boolean).join(' · ');
-$('ck-op').innerHTML=o.cs.map((c,i)=>`<label class="opt"><input type="radio" name="cor" value="${i}"${i?'':' checked'}><span class="on">${esc(c.cor)}<span class="meta">atualizado ${dBR(c.d)} · ${esc(c.f)}</span></span><span class="pv">${brl(c.v)}</span></label>`).join('');
+$('ck-mk').textContent=o.mk;$('ck-nm').textContent=o.m;$('ck-nt').textContent=o.mk==='Seminovos'?'Seminovo de vitrine':(o.nt||'');
+$('ck-op').innerHTML=o.cs.map((c,i)=>`<label class="opt"><input type="radio" name="cor" value="${i}"${i?'':' checked'}><span class="on">${esc(c.cor)}<span class="meta">${c.bat?'🔋 '+esc(c.bat)+' · ':''}atualizado ${dBR(c.d)} · ${esc(c.f)}</span></span><span class="pv">${brl(c.v)}</span></label>`).join('');
 upd();ck.showModal()}
 function upd(){const o=atual,c=o.cs[+document.querySelector('#ck-op input:checked').value];
-$('ck-sum').innerHTML=`<div><span>Modelo</span><b>${esc(o.m)}</b></div>${o.bat?`<div><span>Bateria</span><b>${esc(o.bat)}</b></div>`:''}<div><span>Cor</span><b>${esc(c.cor)}</b></div><div><span>Preço de</span><span>${dBR(c.d)}</span></div><div class="tot"><span>Total</span><span>${brl(c.v)}</span></div>`;
-const msg=`Olá! Tenho interesse neste aparelho:\n\n📱 ${o.m} (${o.mk==='Seminovos'?'seminovo':'lacrado'})${o.nt?` · ${o.nt}`:''}${o.bat?`\n🔋 Saúde da bateria: ${o.bat}`:''}\n🎨 Cor: ${c.cor}\n💰 Valor: ${brl(c.v)} (preço de ${dBR(c.d)})\n\nAinda está disponível?`;
+$('ck-sum').innerHTML=`<div><span>Modelo</span><b>${esc(o.m)}</b></div>${c.bat?`<div><span>Bateria</span><b>${esc(c.bat)}</b></div>`:''}<div><span>Cor</span><b>${esc(c.cor)}</b></div><div><span>Preço de</span><span>${dBR(c.d)}</span></div><div class="tot"><span>Total</span><span>${brl(c.v)}</span></div>`;
+const msg=`Olá! Tenho interesse neste aparelho:\n\n📱 ${o.m} (${o.mk==='Seminovos'?'seminovo':'lacrado'})${o.mk!=='Seminovos'&&o.nt?` · ${o.nt}`:''}${c.bat?`\n🔋 Saúde da bateria: ${c.bat}`:''}\n🎨 Cor: ${c.cor}\n💰 Valor: ${brl(c.v)} (preço de ${dBR(c.d)})\n\nAinda está disponível?`;
 $('ck-msg').textContent=msg;$('ck-wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`}
 $('ck-op').addEventListener('change',upd);
 $('ck-x').addEventListener('click',()=>$('ck').close());
