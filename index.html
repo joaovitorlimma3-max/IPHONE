@@ -100,13 +100,14 @@ const WHATS='5511992916411';
 const MARCAS={
 'Lacrados':{c:'#2563eb',sub:'Apple lacrados · 1 ano garantia Apple'},
 'Seminovos':{c:'#0d9488',sub:'vitrine · bateria acima de 80%'},
-'Xiaomi / Redmi':{c:'#f97316',sub:'lacrados globais · loja não dá garantia'}
+'Xiaomi / Redmi':{c:'#f97316',sub:'lacrados globais · loja não dá garantia'},
+'Garmin':{c:'#0f172a',sub:'relógios Garmin novos'}
 };
 
 /* Os preços ficam no arquivo precos.json do repositório joaovitorlimma3-max/IPHONE.
    Para atualizar o site, basta editar esse arquivo no GitHub: o site lê a versão mais nova ao abrir.
    Cada item: [Categoria, Modelo, Observação, [[preço,'Cor, Cor'], ...], Bateria]
-   Categoria: 'Lacrados', 'Seminovos' ou 'Xiaomi / Redmi'. O site mostra só o MENOR preço de cada modelo + cor. */
+   Categoria: 'Lacrados', 'Seminovos', 'Xiaomi / Redmi' ou 'Garmin'. O site mostra só o MENOR preço de cada modelo + cor. */
 const PRECOS=['https://raw.githubusercontent.com/joaovitorlimma3-max/IPHONE/main/precos.json','precos.json'];
 /* ===== FIM DA CONFIGURAÇÃO ===== */
 
@@ -156,7 +157,7 @@ $('ck-op').innerHTML=o.cs.map((c,i)=>`<label class="opt"><input type="radio" nam
 upd();ck.showModal()}
 function upd(){const o=atual,c=o.cs[+document.querySelector('#ck-op input:checked').value];
 $('ck-sum').innerHTML=`<div><span>Modelo</span><b>${esc(o.m)}</b></div>${c.bat?`<div><span>Bateria</span><b>${esc(c.bat)}</b></div>`:''}<div><span>Cor</span><b>${esc(c.cor)}</b></div><div><span>Preço de</span><span>${dBR(c.d)}</span></div><div class="tot"><span>Total</span><span>${brl(c.v)}</span></div>`;
-const msg=`Olá! Tenho interesse neste aparelho:\n\n📱 ${o.m} (${o.mk==='Seminovos'?'seminovo':'lacrado'})${o.mk!=='Seminovos'&&o.nt?` · ${o.nt}`:''}${c.bat?`\n🔋 Saúde da bateria: ${c.bat}`:''}\n🎨 Cor: ${c.cor}\n💰 Valor: ${brl(c.v)} (preço de ${dBR(c.d)})\n\nAinda está disponível?`;
+const msg=`Olá! Tenho interesse neste aparelho:\n\n${o.mk==='Garmin'?'⌚':'📱'} ${o.m} (${o.mk==='Seminovos'?'seminovo':o.mk==='Garmin'?'novo':'lacrado'})${o.mk!=='Seminovos'&&o.nt?` · ${o.nt}`:''}${c.bat?`\n🔋 Saúde da bateria: ${c.bat}`:''}\n🎨 Cor: ${c.cor}\n💰 Valor: ${brl(c.v)} (preço de ${dBR(c.d)})\n🏪 Fornecedor: ${c.f}\n\nAinda está disponível?`;
 $('ck-msg').textContent=msg;$('ck-wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`}
 $('ck-op').addEventListener('change',upd);
 $('ck-x').addEventListener('click',()=>$('ck').close());
