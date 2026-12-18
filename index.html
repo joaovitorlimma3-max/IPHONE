@@ -43,9 +43,6 @@ h2 small{font-weight:500;color:var(--mut);font-size:12px}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
 .bar .cnt{margin:0}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:#fff;padding:2px}
-.seg button{border:0;background:none;font:700 13px Manrope,sans-serif;color:#4b5563;padding:6px 12px;border-radius:8px;cursor:pointer}
-.seg button.on{background:#111827;color:#fff}
 .warn{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px}
 .warn b{font-weight:800}
 .sw{display:inline-block;width:12px;height:12px;border-radius:99px;border:1px solid #0000002e;flex:none;vertical-align:-1px}
@@ -102,7 +99,7 @@ dialog::backdrop{background:#111827a6}
 </header>
 <main>
 <div id="warn"></div>
-<div class="bar"><div class="cnt" id="cnt"></div><div class="seg" id="seg"><button data-v="tabela">Tabela</button><button data-v="cartoes">Cartões</button></div></div>
+<div class="bar"><div class="cnt" id="cnt"></div></div>
 <div id="list"></div>
 </main>
 
@@ -423,13 +420,6 @@ const seta=d=>d==null?'':d>0?`<span class="up" title="subiu desde ${dCurto(ONTEM
 const nota=o=>o.mk!=='Seminovos'&&o.nt?esc(o.nt):'';
 function linha(o){const n=nota(o);
 return `<button class="tr" data-i="${ALL.indexOf(o)}"><span class="m">${esc(o.m)}</span><span class="p">${brl(o.min)}</span><span class="s1"><span class="fn">${esc(o.cs[0].f)}</span>${seta(o.var)}${o.max>o.min?`<span class="rng">cor: até ${brl(o.max)}</span>`:''}<span class="dots">${o.cs.map(c=>sw(c.cor)).join('')}</span>${n?`<span class="tn">${n}</span>`:''}</span><span class="s2">${o.segundo?`2º ${brl(o.segundo[1])} · ${esc(o.segundo[0])}`:'só 1 fornecedor'}</span></button>`}
-function cartao(o){const M=MARCAS[o.mk]||{c:'#6d28d9'},n=nota(o);
-return `<button class="card" style="--c:${M.c}" data-i="${ALL.indexOf(o)}"><div class="top"><span class="nm">${esc(o.m)}</span>${o.rows.length>1?`<span class="from">a partir de <b>${brl(o.min)}</b></span>`:''}</div>${n?`<div class="nt">${n}</div>`:''}<div class="rows">${o.rows.map((r,i)=>`<div class="row"><span class="v">${brl(r.v)}</span>${i===0?(o.rows.length>1?'<span class="best">melhor preço</span>':''):`<span class="dif">+${brl(r.v-o.min)}</span>`}<span class="fn">${esc(r.f)}</span><span class="dt">${dCurto(r.d)}</span>${r.bat?`<span class="bt">🔋 ${esc(r.bat)}</span>`:''}${r.cs.map(c=>`<span class="cor">${sw(c.cor)}${esc(c.cor)}${seta(c.var)}</span>`).join('')}</div>`).join('')}</div><div class="cta">Toque para comprar →</div></button>`}
-
-let vista='tabela';try{const v=localStorage.getItem('lac-vista');if(v==='cartoes'||v==='tabela')vista=v}catch(e){}
-function seg(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===vista))}
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vista=b.dataset.v;try{localStorage.setItem('lac-vista',vista)}catch(x){}seg();draw()});
-
 let marca='Todas';
 const ks=['Todas',...Object.keys(MARCAS)];
 try{const s=localStorage.getItem('lac-marca');if(ks.includes(s))marca=s}catch(e){}
@@ -439,7 +429,7 @@ const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0,h='';
 for(const mk of ks.slice(1)){if(marca!=='Todas'&&mk!==marca)continue;
 const its=ALL.filter(o=>o.mk===mk&&w.every(x=>norm(o.mk+' '+o.m+' '+o.nt+' '+o.cs.map(c=>c.cor+' '+c.f).join(' ')).includes(x)));
 if(!its.length){if(marca===mk&&!w.length)h+=`<h2>${mk}</h2><div class="empty">Nenhum aparelho nesta categoria na última atualização.</div>`;continue}n+=its.length;const M=MARCAS[mk]||{c:'#6d28d9',sub:''};
-h+=`<h2>${mk} <small>${M.sub}</small></h2>`+(vista==='tabela'?`<div class="tbl">${its.map(linha).join('')}</div>`:its.map(cartao).join(''))}
+h+=`<h2>${mk} <small>${M.sub}</small></h2>`+`<div class="tbl">${its.map(linha).join('')}</div>`}
 $('list').innerHTML=h||'<div class="empty">Nenhum modelo encontrado</div>';
 $('cnt').textContent=n+' modelo'+(n===1?'':'s');
 }
@@ -457,10 +447,10 @@ $('ck-msg').textContent=msg;$('ck-wa').href=`https://wa.me/${WHATS}?text=${encod
 $('ck-op').addEventListener('change',upd);
 $('ck-x').addEventListener('click',()=>$('ck').close());
 $('ck').addEventListener('click',e=>{if(e.target===$('ck'))$('ck').close()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.card,.tr');if(b)abrir(ALL[+b.dataset.i])});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.tr');if(b)abrir(ALL[+b.dataset.i])});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca=b.dataset.k;try{localStorage.setItem('lac-marca',marca)}catch(x){}chips();draw()});
 $('q').addEventListener('input',draw);
-seg();chips();montar(DADOS.listas.map(l=>({f:l.fornecedor,d:l.data,it:l.itens})));draw();
+chips();montar(DADOS.listas.map(l=>({f:l.fornecedor,d:l.data,it:l.itens})));draw();
 }
 </script>
 </body>
