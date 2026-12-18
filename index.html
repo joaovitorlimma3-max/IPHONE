@@ -41,6 +41,32 @@ h2 small{font-weight:500;color:var(--mut);font-size:12px}
 .cor{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:#374151;font-weight:700}
 .cta{margin-top:10px;font-size:12px;font-weight:800;color:#4b5563}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.bar .cnt{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:#fff;padding:2px}
+.seg button{border:0;background:none;font:700 13px Manrope,sans-serif;color:#4b5563;padding:6px 12px;border-radius:8px;cursor:pointer}
+.seg button.on{background:#111827;color:#fff}
+.warn{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px}
+.warn b{font-weight:800}
+.sw{display:inline-block;width:12px;height:12px;border-radius:99px;border:1px solid #0000002e;flex:none;vertical-align:-1px}
+.cor{display:inline-flex;align-items:center;gap:5px}
+.up{color:#b91c1c;font-weight:800;font-size:12px;white-space:nowrap}
+.dn{color:#15803d;font-weight:800;font-size:12px;white-space:nowrap}
+.nw{color:#6b7280;font-weight:700;font-size:11px;white-space:nowrap}
+.best{font-size:11px;font-weight:800;color:#15803d;background:#dcfce7;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.dif{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;cursor:pointer}
+.tr:first-child{border-top:0}
+.tr:hover{background:#f9fafb}
+.tr:focus-visible{outline:2px solid #6b7280;outline-offset:-2px}
+.tr .m{font-weight:800;font-size:15px}
+.tr .p{text-align:right;font-weight:800;font-size:16px;white-space:nowrap}
+.tr .s1{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.tr .s2{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}
+.tr .dots{display:inline-flex;gap:3px}
+@media (max-width:560px){.tr .tn,header .hs{display:none}header{padding:12px 12px 10px}h1{font-size:20px}header p{margin:2px 0 8px}#q{padding:10px 12px}.chips{padding-top:8px}}
+.rng{font-size:11px;font-weight:700;color:#92400e;background:#fef3c7;padding:1px 7px;border-radius:99px;white-space:nowrap}
 /* checkout */
 dialog{border:0;padding:0;border-radius:16px;width:min(440px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#111827a6}
@@ -57,7 +83,8 @@ dialog::backdrop{background:#111827a6}
 .opt input{accent-color:#111827;width:18px;height:18px;margin:0}
 .opt .on{flex:1;font-weight:800}
 .opt .meta{font-size:11px;color:var(--mut);font-weight:500;display:block}
-.opt .pv{font-weight:800;white-space:nowrap}
+.opt .pv{font-weight:800;white-space:nowrap;text-align:right}
+.opt .pv small{display:block;font-size:11px}
 .sum{margin:14px 0;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}
 .sum div{display:flex;justify-content:space-between;gap:10px}
 .sum .tot{font-size:18px;font-weight:800;margin-top:4px}
@@ -69,12 +96,13 @@ dialog::backdrop{background:#111827a6}
 <body>
 <header>
 <h1>Lista de preços</h1>
-<p>Última atualização: <b id="upd"></b> · só o menor preço de cada modelo/cor</p>
+<p>Última atualização: <b id="upd"></b><span class="hs"> · só o menor preço de cada modelo/cor</span></p>
 <input id="q" type="search" placeholder="Pesquisar modelo (ex: 17 pro max, redmi note 17)" autocomplete="off">
 <div class="chips" id="chips"></div>
 </header>
 <main>
-<div class="cnt" id="cnt"></div>
+<div id="warn"></div>
+<div class="bar"><div class="cnt" id="cnt"></div><div class="seg" id="seg"><button data-v="tabela">Tabela</button><button data-v="cartoes">Cartões</button></div></div>
 <div id="list"></div>
 </main>
 
@@ -107,6 +135,8 @@ const MARCAS={
 /* Os preços ficam em DADOS logo abaixo. Para atualizar, troque as listas e salve no GitHub: a Vercel publica sozinha.
    Cada item: [Categoria, Modelo, Observação, [[preço,'Cor, Cor'], ...], Bateria]
    Categoria: 'Lacrados', 'Seminovos', 'Xiaomi / Redmi' ou 'Garmin'. O site mostra só o MENOR preço de cada modelo + cor. */
+/* Preços do dia anterior (menor preço por modelo + cor), usados nas setas de subiu/caiu. O script de atualização gera sozinho. */
+const ONTEM={"data":"2026-12-16","p":{"seminovos|iphone 11 64 gb|preto":1050,"seminovos|iphone 11 64 gb|branco":1050,"seminovos|iphone 11 64 gb|roxo":1050,"seminovos|iphone 12 128 gb|azul":1350,"seminovos|iphone 12 128 gb|preto":1350,"seminovos|iphone 12 128 gb|branco":1350,"seminovos|iphone 12 128 gb|rosa":1350,"seminovos|iphone 12 128 gb|roxo":1350,"seminovos|iphone 12 128 gb|verde":1350,"seminovos|iphone 12 256 gb|branco":1500,"seminovos|iphone 12 pro 128 gb|azul":1700,"seminovos|iphone 12 pro 128 gb|preto":1700,"seminovos|iphone 12 pro 128 gb|branco":1700,"seminovos|iphone 12 pro 128 gb|dourado":1700,"seminovos|iphone 12 pro 256 gb|azul":1790,"seminovos|iphone 12 pro 256 gb|preto":1790,"seminovos|iphone 12 pro 256 gb|branco":1790,"seminovos|iphone 12 pro 256 gb|dourado":1790,"seminovos|iphone 12 pro max 128 gb|preto":1970,"seminovos|iphone 12 pro max 128 gb|azul":1970,"seminovos|iphone 12 pro max 256 gb|branco":2250,"seminovos|iphone 12 pro max 256 gb|dourado":2250,"seminovos|iphone 12 pro max 256 gb|azul":2250,"seminovos|iphone 13 128 gb|preto":1620,"seminovos|iphone 13 128 gb|verde":1620,"seminovos|iphone 13 128 gb|vermelho":1620,"seminovos|iphone 13 128 gb|azul":1620,"seminovos|iphone 13 128 gb|branco":1690,"seminovos|iphone 13 128 gb|rosa":1750,"seminovos|iphone 13 256 gb|branco":1900,"seminovos|iphone 13 256 gb|preto":1900,"seminovos|iphone 13 256 gb|azul":1900,"seminovos|iphone 13 512 gb|branco":2000,"seminovos|iphone 13 pro 128 gb|preto":2300,"seminovos|iphone 13 pro 128 gb|azul":2300,"seminovos|iphone 13 pro 128 gb|verde":2300,"seminovos|iphone 13 pro 256 gb|azul":2400,"seminovos|iphone 13 pro 256 gb|preto":2400,"seminovos|iphone 13 pro max 128 gb|azul":2580,"seminovos|iphone 13 pro max 128 gb|preto":2580,"seminovos|iphone 13 pro max 128 gb|dourado":2580,"seminovos|iphone 13 pro max 128 gb|verde":2580,"seminovos|iphone 13 pro max 256 gb|preto":2750,"seminovos|iphone 13 pro max 256 gb|verde":2750,"seminovos|iphone 13 pro max 256 gb|azul":2750,"seminovos|iphone 13 pro max 512 gb|dourado":2850,"seminovos|iphone 13 pro max 512 gb|azul":2850,"seminovos|iphone 13 pro max 512 gb|preto":2850,"seminovos|iphone 13 pro max 512 gb|verde":2850,"seminovos|iphone 14 128 gb|branco":1820,"seminovos|iphone 14 128 gb|azul":1780,"seminovos|iphone 14 128 gb|preto":1750,"seminovos|iphone 14 128 gb|roxo":1880,"seminovos|iphone 14 128 gb|rosa":1800,"seminovos|iphone 14 256 gb|branco":2200,"seminovos|iphone 14 256 gb|roxo":2200,"seminovos|iphone 14 256 gb|azul":2200,"seminovos|iphone 14 256 gb|preto":2200,"seminovos|iphone 14 plus 128 gb|preto":2000,"seminovos|iphone 14 plus 128 gb|rosa":2000,"seminovos|iphone 14 plus 128 gb|azul":2000,"seminovos|iphone 14 plus 128 gb|roxo":2000,"seminovos|iphone 14 plus 128 gb|branco":2100,"seminovos|iphone 14 plus 256 gb|preto":2200,"seminovos|iphone 14 plus 256 gb|azul":2200,"seminovos|iphone 14 plus 256 gb|vermelho":2200,"seminovos|iphone 14 pro 128 gb|roxo":2550,"seminovos|iphone 14 pro 128 gb|preto":2550,"seminovos|iphone 14 pro 256 gb|roxo":2700,"seminovos|iphone 14 pro 256 gb|preto":2700,"seminovos|iphone 14 pro 256 gb|branco":2700,"seminovos|iphone 14 pro 256 gb|dourado":2700,"seminovos|iphone 14 pro 512 gb|roxo":2800,"seminovos|iphone 14 pro 512 gb|preto":2800,"seminovos|iphone 14 pro 512 gb|dourado":2800,"seminovos|iphone 14 pro 512 gb|branco":2800,"seminovos|iphone 14 pro 1 tb|roxo":3050,"seminovos|iphone 14 pro 1 tb|preto":3050,"seminovos|iphone 14 pro 1 tb|dourado":3050,"seminovos|iphone 14 pro 1 tb|branco":3050,"seminovos|iphone 14 pro max 128 gb|dourado":2900,"seminovos|iphone 14 pro max 128 gb|roxo":2900,"seminovos|iphone 14 pro max 128 gb|preto":2900,"seminovos|iphone 14 pro max 256 gb|roxo":3150,"seminovos|iphone 14 pro max 256 gb|preto":3150,"seminovos|iphone 14 pro max 256 gb|dourado":3150,"seminovos|iphone 14 pro max 512 gb|preto":3650,"seminovos|iphone 14 pro max 512 gb|dourado":3650,"seminovos|iphone 15 128 gb|azul":2510,"seminovos|iphone 15 128 gb|verde":2510,"seminovos|iphone 15 128 gb|preto":2510,"seminovos|iphone 15 128 gb|rosa":2530,"seminovos|iphone 15 256 gb|azul":2750,"seminovos|iphone 15 256 gb|preto":2750,"seminovos|iphone 15 plus 128 gb|azul":2600,"seminovos|iphone 15 plus 128 gb|preto":2600,"seminovos|iphone 15 plus 128 gb|rosa":2600,"seminovos|iphone 15 pro 128 gb|natural":3150,"seminovos|iphone 15 pro 128 gb|branco":3150,"seminovos|iphone 15 pro 128 gb|azul":3150,"seminovos|iphone 15 pro 128 gb|preto":3150,"seminovos|iphone 15 pro 256 gb|azul":3350,"seminovos|iphone 15 pro 256 gb|preto":3350,"seminovos|iphone 15 pro 512 gb|azul":3850,"seminovos|iphone 15 pro 512 gb|preto":3850,"seminovos|iphone 15 pro 1 tb|preto":3950,"seminovos|iphone 15 pro max 256 gb|azul":3750,"seminovos|iphone 15 pro max 256 gb|preto":3750,"seminovos|iphone 15 pro max 256 gb|natural":3800,"seminovos|iphone 15 pro max 256 gb|branco":3800,"seminovos|iphone 15 pro max 512 gb|natural":3950,"seminovos|iphone 15 pro max 512 gb|preto":3950,"seminovos|iphone 15 pro max 512 gb|branco":3950,"seminovos|iphone 16 128 gb|branco":3450,"seminovos|iphone 16 128 gb|preto":3450,"seminovos|iphone 16 128 gb|azul":3450,"seminovos|iphone 16 128 gb|rosa":3500,"seminovos|iphone 16 256 gb|branco":3920,"seminovos|iphone 16 256 gb|rosa":3920,"seminovos|iphone 16 256 gb|verde":3920,"seminovos|iphone 16 plus 128 gb|preto":3750,"seminovos|iphone 16 plus 128 gb|azul":3750,"seminovos|iphone 16 plus 128 gb|rosa":3850,"seminovos|iphone 16 plus 256 gb|rosa":4240,"seminovos|iphone 16 plus 256 gb|preto":4240,"seminovos|iphone 16 pro 128 gb|natural":4000,"seminovos|iphone 16 pro 128 gb|preto":3950,"seminovos|iphone 16 pro 128 gb|branco":3950,"seminovos|iphone 16 pro 128 gb|deserto":3950,"seminovos|iphone 16 pro 256 gb|natural":4550,"seminovos|iphone 16 pro 256 gb|preto":4550,"seminovos|iphone 16 pro 256 gb|branco":4550,"seminovos|iphone 16 pro 256 gb|deserto":4350,"seminovos|iphone 16 pro max 256 gb|preto":4650,"seminovos|iphone 16 pro max 256 gb|natural":4650,"seminovos|iphone 16 pro max 256 gb|branco":4700,"seminovos|iphone 16 pro max 256 gb|deserto":4700,"seminovos|iphone 16 pro max 512 gb|preto":5350,"seminovos|iphone 16 pro max 512 gb|deserto":5350,"seminovos|iphone 16 pro max 1 tb|deserto":5450,"seminovos|iphone 16 pro max 1 tb|preto":5450,"seminovos|iphone 17 256 gb|preto":4570,"seminovos|iphone 17 256 gb|lavanda":4570,"seminovos|iphone 17 256 gb|azul":4570,"seminovos|iphone 17 pro 256 gb|laranja":6150,"seminovos|iphone 17 pro 256 gb|azul":6200,"seminovos|iphone 17 pro 256 gb|branco":6450,"seminovos|iphone 17 pro max 256 gb|laranja":6800,"seminovos|iphone 17 pro max 256 gb|azul":6850,"seminovos|iphone 17 pro max 256 gb|branco":7000,"seminovos|iphone 17 pro max 512 gb|laranja":7400,"seminovos|iphone 17 pro max 512 gb|azul":7400,"seminovos|iphone 15 pro 256 gb|branco":3600,"seminovos|iphone 15 pro 256 gb|natural":3600,"seminovos|iphone 15 128 gb|amarelo":2530,"seminovos|iphone 14 pro max 256 gb|branco":3150,"seminovos|iphone 14 pro max 128 gb|branco":2950,"seminovos|iphone 14 plus 128 gb|vermelho":2000,"seminovos|iphone 13 pro max 512 gb|branco":2880,"seminovos|iphone 13 pro 128 gb|dourado":2300,"seminovos|iphone 12 pro max 256 gb|preto":2300,"seminovos|iphone 12 pro max 128 gb|branco":2050,"seminovos|iphone 12 pro max 128 gb|dourado":2050,"garmin|garmin forerunner 55|azul":1050,"garmin|garmin forerunner 55|preto":1100,"garmin|garmin forerunner 165|preto":1450,"garmin|garmin forerunner 165|branco":1500,"garmin|garmin forerunner 70 43mm|preto":1500,"garmin|garmin forerunner 70 43mm|branco":1500,"garmin|garmin forerunner 170 43mm|prata":1950,"garmin|garmin forerunner 170 music 43mm|branco":2100,"garmin|garmin forerunner 170 music 43mm|preto":2100,"garmin|garmin forerunner 265|azul":2400,"garmin|garmin forerunner 265|branco":2400,"garmin|garmin forerunner 265|preto":2400,"garmin|garmin forerunner 265s|preto":2400,"garmin|garmin forerunner 965|branco":3250,"garmin|garmin forerunner 970|branco":4150,"garmin|garmin forerunner 970|preto":4150,"garmin|garmin vivoactive 5|branco":1600,"garmin|garmin vivoactive 6|branco/dourado":1950,"garmin|garmin instinct 2 solar tactical|preto":2250,"garmin|garmin instinct 3 solar 45mm|preto":2350,"garmin|garmin fenix 8 47mm|space gray":5500,"seminovos|iphone 17 pro 256 gb|prata":6400,"seminovos|iphone 16 256 gb|azul":3900,"seminovos|iphone 16 256 gb|preto":3900,"seminovos|iphone 16 128 gb|verde":3600,"seminovos|iphone 16e 128 gb|preto":2350,"seminovos|iphone 15 pro max 512 gb|azul":4050,"seminovos|iphone 14 plus 128 gb|lilas":2200,"seminovos|iphone 14 128 gb|lilas":1950,"seminovos|iphone 14 128 gb|vermelho":1950,"seminovos|iphone 14 128 gb|amarelo":1950,"seminovos|iphone 13 pro max 128 gb|branco":2650,"seminovos|iphone 13 pro 128 gb|branco":2450,"lacrados|macbook neo 8/256 gb|branco":5300,"lacrados|macbook neo 8/256 gb|azul":5300,"lacrados|macbook neo 8/256 gb|verde":5300,"lacrados|macbook neo 8/256 gb|rosa":5300,"lacrados|iphone duo 256 gb|ceu noturno":14800,"lacrados|iphone 18 pro max 512 gb|bordo":10500,"lacrados|iphone 18 pro max 512 gb|azul":10400,"lacrados|iphone 18 pro max 512 gb|preto":10400,"lacrados|iphone 18 pro max 512 gb|branco":10400,"lacrados|iphone 18 pro max 256 gb|bordo":8850,"lacrados|iphone 18 pro max 256 gb|preto":8500,"lacrados|iphone 18 pro max 256 gb|branco":8700,"lacrados|iphone 18 pro max 256 gb|azul":8700,"lacrados|iphone 18 pro 256 gb|bordo":8300,"lacrados|iphone 18 pro 256 gb|preto":8150,"lacrados|iphone 18 pro 256 gb|azul":8200,"lacrados|iphone 17 pro max 256 gb|laranja":7600,"lacrados|iphone 17 pro max 256 gb|azul":7800,"lacrados|iphone 17 256 gb|branco":5600,"lacrados|iphone 17 256 gb|roxo":5600,"lacrados|iphone 17 256 gb|preto":5500,"lacrados|iphone 17 256 gb|verde":5500,"lacrados|iphone 16 128 gb|preto":4550,"lacrados|iphone 16 128 gb|verde":4550,"lacrados|iphone 15 128 gb|preto":3850,"lacrados|iphone 15 128 gb|azul":3850,"lacrados|ipad 11 a16 128 gb|azul":3100,"lacrados|apple watch s12 42mm|preto":2800,"lacrados|apple watch s12 42mm|cinza":2800,"lacrados|apple watch s12 42mm|bronze":2800,"lacrados|airpods pro 3|branco":1500,"xiaomi / redmi|redmi pad 2 8/256 wi-fi|preto":1480,"xiaomi / redmi|redmi pad 2 8/256 wi-fi|verde":1480,"xiaomi / redmi|redmi pad 2 8/256 wi-fi|roxo":1500,"xiaomi / redmi|redmi a5 3/64 4g|preto":770,"xiaomi / redmi|redmi a5 3/64 4g|azul":770,"xiaomi / redmi|redmi a5 3/64 4g|verde":770,"xiaomi / redmi|poco a7 pro 3/64 gb|preto":750,"xiaomi / redmi|poco a7 pro 3/64 gb|azul":750,"xiaomi / redmi|a7 pro 4/128 4g|preto":850,"xiaomi / redmi|redmi 15c 8/256 4g|preto":1120,"xiaomi / redmi|redmi 15c 8/256 4g|verde":1120,"xiaomi / redmi|redmi 17 4/128 4g|azul":1120,"xiaomi / redmi|redmi 17 4/128 4g|roxo":1120,"xiaomi / redmi|redmi 17 6/256 4g|preto":1350,"xiaomi / redmi|redmi 17 6/256 4g|azul":1350,"xiaomi / redmi|redmi 17 6/256 4g|roxo":1350,"xiaomi / redmi|note 15 8/256 4g|preto":1520,"xiaomi / redmi|note 15 8/256 4g|azul":1520,"xiaomi / redmi|note 15 8/256 4g|roxo":1520,"xiaomi / redmi|note 15 pro 8/256 5g|preto":2020,"xiaomi / redmi|note 17 4/128 4g|preto":1200,"xiaomi / redmi|note 17 4/128 4g|azul":1200,"xiaomi / redmi|note 17 4/128 4g|roxo":1200,"xiaomi / redmi|note 17 6/128 4g|preto":1250,"xiaomi / redmi|note 17 6/128 4g|azul":1250,"xiaomi / redmi|note 17 6/128 4g|roxo":1250,"xiaomi / redmi|note 17 8/256 4g|roxo":1500,"xiaomi / redmi|note 17 8/256 4g|preto":1570,"xiaomi / redmi|note 17 pro 8/256 5g|preto":2150,"xiaomi / redmi|note 17 pro 8/256 5g|azul":2150,"xiaomi / redmi|note 17 pro 8/256 5g|laranja":2150,"xiaomi / redmi|poco c71 4/64 gb|preto":750,"xiaomi / redmi|poco c71 4/64 gb|azul":750,"xiaomi / redmi|poco c71 4/64 gb|dourado":750,"xiaomi / redmi|poco c71 4/128 4g|preto":850,"xiaomi / redmi|poco c71 4/128 4g|azul":850,"xiaomi / redmi|poco c85 8/256 4g|preto":1150,"xiaomi / redmi|poco m8 pro 12/512 5g|preto":2250,"xiaomi / redmi|poco m8 pro 12/512 5g|titanio":2250,"xiaomi / redmi|poco m8 pro 12/512 5g|verde":2250,"xiaomi / redmi|poco x7 pro 12/512 5g|preto":2450,"xiaomi / redmi|poco x7 pro 12/512 5g|verde":2400,"xiaomi / redmi|poco x8 8/256 5g|preto":2030,"xiaomi / redmi|poco x8 8/256 5g|branco":2030,"xiaomi / redmi|poco x8 12/256 5g|preto":2150,"xiaomi / redmi|poco x8 12/256 5g|branco":2150,"xiaomi / redmi|poco x8 12/256 5g|laranja":2150,"xiaomi / redmi|poco x8 pro 8/256 5g|branco":2600,"xiaomi / redmi|poco x8 pro 8/256 5g|preto":2600,"xiaomi / redmi|poco x8 pro 12/512 5g|branco":2820,"xiaomi / redmi|poco x8 pro 12/512 5g|preto":2820,"xiaomi / redmi|poco x8 pro max 12/256 5g|preto":3150,"xiaomi / redmi|poco x8 pro max 12/256 5g|branco":3150,"xiaomi / redmi|poco x8 pro max 12/512|branco":3530,"xiaomi / redmi|poco x8 pro max 12/512|preto":3530,"xiaomi / redmi|poco f9 pro 12/512 5g|preto":4700,"xiaomi / redmi|poco f9 pro 12/512 5g|branco":4700}};
 const DADOS={"atualizado":"2026-12-17","listas":[
 {"fornecedor":"Hamadi Cell","data":"2026-12-17","itens":[["Seminovos", "iPhone 11 64 GB", "", [[1050, "Preto, Branco, Roxo"]], "84% a 100%"],
 ["Seminovos", "iPhone 12 128 GB", "", [[1370, "Azul, Preto, Branco, Rosa, Roxo, Verde"]], "84% a 100%"],
@@ -325,18 +355,39 @@ function montar(LISTAS){
 const mods=new Map();
 for(const L of LISTAS)for(const[mk,m,nt,ps,bat='']of L.it){
 const key=norm(mk+'|'+m);
-if(!mods.has(key))mods.set(key,{mk,m,nt,cores:new Map()});
+if(!mods.has(key))mods.set(key,{mk,m,nt,cores:new Map(),porF:new Map()});
 const o=mods.get(key);if(nt&&!o.nt)o.nt=nt;
+for(const[v]of ps)if(!o.porF.has(L.f)||v<o.porF.get(L.f))o.porF.set(L.f,v);
 for(const[v,cs]of ps)for(const raw of cs.split(',').map(s=>s.trim()).filter(Boolean)){
 const ck=norm(raw.replace(/\s*\(.*\)/,'')),cur=o.cores.get(ck);
 if(!cur||v<cur.v||(v===cur.v&&L.d>cur.d))o.cores.set(ck,{cor:raw,v,d:L.d,f:L.f,bat,nt});
 }}
 ALL=[...mods.values()].map(o=>{
 const cs=[...o.cores.values()].sort((a,b)=>a.v-b.v);
-const g=new Map();for(const c of cs){const k=c.v+'|'+c.d+'|'+c.f+'|'+c.bat;if(!g.has(k))g.set(k,{v:c.v,d:c.d,f:c.f,bat:c.bat,cs:[]});g.get(k).cs.push(c.cor)}
-return{...o,cs,rows:[...g.values()],min:cs[0].v}});
-$('upd').textContent=dBR(LISTAS.map(l=>l.d).sort().at(-1));
+for(const c of cs){const y=ONTEM.p[norm(o.mk+'|'+o.m+'|'+c.cor.replace(/\s*\(.*\)/,''))];c.var=y==null?null:c.v-y}
+const g=new Map();for(const c of cs){const k=c.v+'|'+c.d+'|'+c.f+'|'+c.bat;if(!g.has(k))g.set(k,{v:c.v,d:c.d,f:c.f,bat:c.bat,cs:[]});g.get(k).cs.push(c)}
+const min=cs[0].v,max=cs.at(-1).v;
+const oy=Object.entries(ONTEM.p).filter(([k])=>k.startsWith(norm(o.mk+'|'+o.m+'|'))).map(([,v])=>v);
+const segundo=[...o.porF.entries()].filter(([f])=>f!==cs[0].f).sort((a,b)=>a[1]-b[1])[0];
+return{...o,cs,rows:[...g.values()],min,max,var:oy.length?min-Math.min(...oy):null,segundo}});
+const ult=LISTAS.map(l=>l.d).sort().at(-1);
+$('upd').textContent=dBR(ult);
+const velhas=LISTAS.filter(l=>l.d<ult);
+$('warn').innerHTML=velhas.length?`<div class="warn">⚠️ Lista desatualizada: ${velhas.map(l=>`<b>${esc(l.f)}</b>${l.it.length&&l.it.every(i=>i[0]===l.it[0][0])?' ('+esc(l.it[0][0])+')':''} é de ${dBR(l.d)}`).join(' · ')}. Confirme o preço antes de fechar.</div>`:'';
 }
+const CORES={preto:'#1f2937',branco:'#f9fafb',prata:'#d4d4d8',silver:'#d4d4d8',azul:'#1e40af','azul-claro':'#93c5fd',laranja:'#ea6a1f',bordo:'#6b1d2a',roxo:'#6d28d9',lavanda:'#c4b5fd',lilas:'#c4b5fd',verde:'#4d7c5b',rosa:'#f4a6c4',vermelho:'#c81e1e',amarelo:'#f5d33d',dourado:'#d6b56d',natural:'#b9b2a5',deserto:'#c9a582','ceu noturno':'#1e2a44',cinza:'#6b7280',bronze:'#a5672f',titanio:'#9ca3af'};
+const sw=c=>{const k=norm(c.replace(/\s*\(.*\)/,'')).trim();return `<span class="sw" style="background:${CORES[k]||'#e5e7eb'}"></span>`};
+const seta=d=>d==null?'':d>0?`<span class="up" title="subiu desde ${dCurto(ONTEM.data)}">▲ ${brl(d)}</span>`:d<0?`<span class="dn" title="caiu desde ${dCurto(ONTEM.data)}">▼ ${brl(-d)}</span>`:'';
+
+const nota=o=>o.mk!=='Seminovos'&&o.nt?esc(o.nt):'';
+function linha(o){const n=nota(o);
+return `<button class="tr" data-i="${ALL.indexOf(o)}"><span class="m">${esc(o.m)}</span><span class="p">${brl(o.min)}</span><span class="s1"><span class="fn">${esc(o.cs[0].f)}</span>${seta(o.var)}${o.max>o.min?`<span class="rng">cor: até ${brl(o.max)}</span>`:''}<span class="dots">${o.cs.map(c=>sw(c.cor)).join('')}</span>${n?`<span class="tn">${n}</span>`:''}</span><span class="s2">${o.segundo?`2º ${brl(o.segundo[1])} · ${esc(o.segundo[0])}`:'só 1 fornecedor'}</span></button>`}
+function cartao(o){const M=MARCAS[o.mk]||{c:'#6d28d9'},n=nota(o);
+return `<button class="card" style="--c:${M.c}" data-i="${ALL.indexOf(o)}"><div class="top"><span class="nm">${esc(o.m)}</span>${o.rows.length>1?`<span class="from">a partir de <b>${brl(o.min)}</b></span>`:''}</div>${n?`<div class="nt">${n}</div>`:''}<div class="rows">${o.rows.map((r,i)=>`<div class="row"><span class="v">${brl(r.v)}</span>${i===0?(o.rows.length>1?'<span class="best">melhor preço</span>':''):`<span class="dif">+${brl(r.v-o.min)}</span>`}<span class="fn">${esc(r.f)}</span><span class="dt">${dCurto(r.d)}</span>${r.bat?`<span class="bt">🔋 ${esc(r.bat)}</span>`:''}${r.cs.map(c=>`<span class="cor">${sw(c.cor)}${esc(c.cor)}${seta(c.var)}</span>`).join('')}</div>`).join('')}</div><div class="cta">Toque para comprar →</div></button>`}
+
+let vista='tabela';try{const v=localStorage.getItem('lac-vista');if(v==='cartoes'||v==='tabela')vista=v}catch(e){}
+function seg(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===vista))}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vista=b.dataset.v;try{localStorage.setItem('lac-vista',vista)}catch(x){}seg();draw()});
 
 let marca='Todas';
 const ks=['Todas',...Object.keys(MARCAS)];
@@ -347,7 +398,7 @@ const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0,h='';
 for(const mk of ks.slice(1)){if(marca!=='Todas'&&mk!==marca)continue;
 const its=ALL.filter(o=>o.mk===mk&&w.every(x=>norm(o.mk+' '+o.m+' '+o.nt+' '+o.cs.map(c=>c.cor+' '+c.f).join(' ')).includes(x)));
 if(!its.length){if(marca===mk&&!w.length)h+=`<h2>${mk}</h2><div class="empty">Nenhum aparelho nesta categoria na última atualização.</div>`;continue}n+=its.length;const M=MARCAS[mk]||{c:'#6d28d9',sub:''};
-h+=`<h2>${mk} <small>${M.sub}</small></h2>`+its.map(o=>`<button class="card" style="--c:${M.c}" data-i="${ALL.indexOf(o)}"><div class="top"><span class="nm">${esc(o.m)}</span>${o.rows.length>1?`<span class="from">a partir de <b>${brl(o.min)}</b></span>`:''}</div>${o.mk!=='Seminovos'&&o.nt?`<div class="nt">${esc(o.nt)}</div>`:''}<div class="rows">${o.rows.map(r=>`<div class="row"><span class="v">${brl(r.v)}</span><span class="dt">atualizado ${dCurto(r.d)}</span><span class="fn">${esc(r.f)}</span>${r.bat?`<span class="bt">🔋 ${esc(r.bat)}</span>`:''}${r.cs.map(c=>`<span class="cor">${esc(c)}</span>`).join('')}</div>`).join('')}</div><div class="cta">Toque para comprar →</div></button>`).join('')}
+h+=`<h2>${mk} <small>${M.sub}</small></h2>`+(vista==='tabela'?`<div class="tbl">${its.map(linha).join('')}</div>`:its.map(cartao).join(''))}
 $('list').innerHTML=h||'<div class="empty">Nenhum modelo encontrado</div>';
 $('cnt').textContent=n+' modelo'+(n===1?'':'s');
 }
@@ -356,7 +407,7 @@ $('cnt').textContent=n+' modelo'+(n===1?'':'s');
 let atual=null;
 function abrir(o){atual=o;const M=MARCAS[o.mk]||{c:'#6d28d9'};const ck=$('ck');ck.style.setProperty('--c',M.c);
 $('ck-mk').textContent=o.mk;$('ck-nm').textContent=o.m;$('ck-nt').textContent=o.mk==='Seminovos'?'Seminovo de vitrine':(o.nt||'');
-$('ck-op').innerHTML=o.cs.map((c,i)=>`<label class="opt"><input type="radio" name="cor" value="${i}"${i?'':' checked'}><span class="on">${esc(c.cor)}<span class="meta">${c.bat?'🔋 '+esc(c.bat)+' · ':''}atualizado ${dBR(c.d)} · ${esc(c.f)}</span></span><span class="pv">${brl(c.v)}</span></label>`).join('');
+$('ck-op').innerHTML=o.cs.map((c,i)=>`<label class="opt"><input type="radio" name="cor" value="${i}"${i?'':' checked'}>${sw(c.cor)}<span class="on">${esc(c.cor)}<span class="meta">${c.bat?'🔋 '+esc(c.bat)+' · ':''}atualizado ${dBR(c.d)} · ${esc(c.f)}</span></span><span class="pv">${brl(c.v)}<small>${c.v===o.min?(o.max>o.min?'<span class="best">melhor preço</span>':''):`<span class="dif">+${brl(c.v-o.min)}</span>`} ${seta(c.var)}</small></span></label>`).join('');
 upd();ck.showModal()}
 function upd(){const o=atual,c=o.cs[+document.querySelector('#ck-op input:checked').value];
 $('ck-sum').innerHTML=`<div><span>Modelo</span><b>${esc(o.m)}</b></div>${c.bat?`<div><span>Bateria</span><b>${esc(c.bat)}</b></div>`:''}<div><span>Cor</span><b>${esc(c.cor)}</b></div><div><span>Preço de</span><span>${dBR(c.d)}</span></div><div class="tot"><span>Total</span><span>${brl(c.v)}</span></div>`;
@@ -365,10 +416,10 @@ $('ck-msg').textContent=msg;$('ck-wa').href=`https://wa.me/${WHATS}?text=${encod
 $('ck-op').addEventListener('change',upd);
 $('ck-x').addEventListener('click',()=>$('ck').close());
 $('ck').addEventListener('click',e=>{if(e.target===$('ck'))$('ck').close()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)abrir(ALL[+b.dataset.i])});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.card,.tr');if(b)abrir(ALL[+b.dataset.i])});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca=b.dataset.k;try{localStorage.setItem('lac-marca',marca)}catch(x){}chips();draw()});
 $('q').addEventListener('input',draw);
-chips();montar(DADOS.listas.map(l=>({f:l.fornecedor,d:l.data,it:l.itens})));draw();
+seg();chips();montar(DADOS.listas.map(l=>({f:l.fornecedor,d:l.data,it:l.itens})));draw();
 }
 </script>
 </body>
